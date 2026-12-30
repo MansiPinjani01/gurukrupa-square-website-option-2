@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gurukrupa Square</title>
+<meta name="claude:search" content="Commercial property microsite and lead generation landing page for Gurukrupa Square, a 9-storey office building in Khar West, Mumbai. Visitors swipe three banners, ride a lift whose doors open on each highlight, watch dusk turn to night in the gallery, tap places on a map of Khar and send an enquiry in a pop-up form. Bronze, dark brown and gold.">
+<meta name="description" content="Gurukrupa Square, Khar West. A 9-storey commercial development with 50+ boutique office spaces starting from 280 sq. ft.">
+<meta property="og:title" content="Gurukrupa Square | Khar West">
+<meta property="og:description" content="50+ boutique office spaces in Khar West, starting from 280 sq. ft.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="theme-color" content="#1d0f08">
+<link rel="preload" as="image" href="img/b1-800.webp" media="(max-width:800px),(max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="img/b1-w.webp" media="(min-width:801px) and (min-aspect-ratio:1001/1000)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/head.woff2" crossorigin>
+<style>
+@font-face{font-family:GKSquare;src:url(fonts/head.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/body.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--brown:#1d0f08;--wood:#3b2215;--gold:#d3a04b;--light:#f6e3b8;--metal:linear-gradient(105deg,#a56c2c,#f0cf8c 28%,#cf9845 50%,#f8e4b4 72%,#a56c2c);--head:GKSquare,Optima,Candara,sans-serif;--bar:60px;--pad:max(20px,5vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--brown);color:#fff;color-scheme:light;font:300 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%;height:auto}
+h1 span{display:block}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.04;margin:0;text-wrap:balance}
+h1,h2{font-size:clamp(34px,5vw,66px)}
+p{margin:0;max-width:56ch;text-wrap:pretty}
+a{color:inherit}
+ul{list-style:none;margin:0;padding:0}
+button{font:600 17px/1.2 Figtree,system-ui,sans-serif;color:var(--brown);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0;background:none;padding:0}
+.soft{opacity:0;translate:0 34px;transition:opacity .9s ease-out,translate 1.1s cubic-bezier(.2,.7,.2,1)}
+.soft.in{opacity:1;translate:0 0}
+.btn{position:relative;overflow:hidden;min-height:54px;padding:14px 30px;background:var(--metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(80,40,10,.5),0 10px 26px rgba(10,4,1,.35);transition:transform .2s}
+.btn::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-140%);animation:glint 5s 1.5s infinite}
+@keyframes glint{0%{transform:translateX(-140%)}22%,100%{transform:translateX(330%)}}
+.btn:active{transform:scale(.97)}
+.btn.dk{background:linear-gradient(105deg,#1d0f08,#4a2a18 40%,#2a160c 70%,#1d0f08);color:#fff;box-shadow:inset 0 0 0 1px rgba(246,227,184,.35),0 10px 26px rgba(60,30,5,.3)}
+.btn.dk::after{background:linear-gradient(100deg,transparent,rgba(246,215,150,.35),transparent)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sun :focus-visible,dialog :focus-visible{outline-color:var(--brown)}
+.wrap{max-width:1280px;margin:auto;padding:clamp(60px,8vw,120px) var(--pad)}
+.sun{color:var(--brown);background:#f3dcaa url(img/sun.webp) 50% 0/cover}
+.night{background:linear-gradient(180deg,transparent 60%,#1d0f08),#1d0f08 url(img/duskbg.webp) 50% 0/100% auto no-repeat}
+@media(min-width:801px){.sun{background-image:url(img/sun-w.webp)}.night{background-image:linear-gradient(180deg,transparent 60%,#1d0f08),url(img/duskbg-w.webp)}}
+
+header{position:sticky;top:0;z-index:9;height:var(--bar);background:linear-gradient(180deg,#2c180d,#1d0f08);display:flex;align-items:center;gap:32px;padding:0 var(--pad)}
+header::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--metal)}
+header img{height:36px;width:auto}
+header nav{margin-left:auto;display:flex;gap:28px;font-size:16px}
+header nav a{text-decoration:none;padding:12px 0}
+header nav a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:7px;text-decoration-thickness:2px}
+header .btn{min-height:44px;padding:8px 20px;font-size:16px}
+@media(max-width:860px){header nav{display:none}header .btn{margin-left:auto}}
+
+/* banners */
+.show{position:relative}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.ban{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:480px;max-height:860px;display:grid;align-items:end}
+.ban picture{position:absolute;inset:0 0 40%;overflow:hidden}
+.ban img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:60% 40%}
+.ban.now img{animation:drift 9s ease-out both}
+@keyframes drift{0%{transform:scale(1.09)}}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(29,15,8,.6) 47%,#1d0f08 60%)}
+.ban>div{position:relative;z-index:1;padding:0 var(--pad) 74px;display:grid;gap:12px;justify-items:start}
+.ban :is(h1,h2){font-size:clamp(33px,9.6vw,46px)}
+.ban p{font-size:18px;line-height:1.45;max-width:38ch}
+.ban .btn{margin-top:6px}
+.dots{position:absolute;z-index:2;left:var(--pad);bottom:16px;display:flex;gap:10px}
+.dots button{width:58px;height:44px;display:grid;align-items:center}
+.dots i{display:block;height:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.dots i::before{content:"";display:block;height:100%;background:var(--metal);transform:scaleX(0);transform-origin:0}
+.dots [aria-current=true] i::before{transform:none}
+.play .dots [aria-current=true] i::before{animation:fill 6.5s linear both}
+@keyframes fill{0%{transform:scaleX(0)}}
+@media(min-width:801px) and (min-aspect-ratio:1001/1000){.ban{align-items:center}.ban picture{inset:0}.ban img{object-position:100% 35%}.ban::after{background:linear-gradient(180deg,transparent 72%,#1d0f08)}.ban>div{padding:0 0 40px max(var(--pad),calc((100vw - 1280px)/2 + 64px));max-width:none;gap:22px}.ban>div>*{max-width:min(37vw,600px)}.ban :is(h1,h2){font-size:clamp(36px,4.3vw,70px)}.ban h1{font-size:clamp(36px,3.8vw,62px);max-width:min(46vw,740px)}.ban p{font-size:20px}.dots{left:max(var(--pad),calc((100vw - 1280px)/2 + 64px));bottom:30px}}
+
+.over{display:grid;gap:34px 72px}
+.over div{display:grid;gap:20px;align-content:center}
+.over b{font-weight:300;font-size:21px;line-height:1.4;max-width:34ch}
+.fr{position:relative;padding:8px;background:var(--metal);box-shadow:0 30px 60px rgba(70,34,6,.38)}
+.fr img{width:100%;height:100%;object-fit:cover}
+.over .fr{aspect-ratio:15/11}
+@media(min-width:861px){.over{grid-template-columns:5fr 6fr}.over .fr{aspect-ratio:auto;min-height:540px}.over .fr picture{position:absolute;inset:8px}}
+
+/* lift */
+.build{display:grid;gap:36px 72px}
+.build .top{display:grid;gap:12px;align-content:start}
+.tower{display:grid;grid-template-columns:56px 1fr;padding:4px;background:var(--metal);gap:4px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.shaft{background:linear-gradient(90deg,#0f0603,#3a2114 46%,#5a361f 50%,#3a2114 54%,#0f0603)}
+.lift{position:sticky;top:calc(50vh - 40px);height:80px;margin:0 4px;display:grid;place-items:center;font:400 31px/1 var(--head);background:linear-gradient(90deg,#b98036,#f8e3b0 48%,#8a5a22 50%,#f3d79a 52%,#b98036);box-shadow:0 0 38px 6px rgba(255,190,96,.5),inset 0 0 0 2px #fbeac2}
+.lift span{background:#1d0f08;color:#fff;width:36px;height:40px;display:grid;place-items:center}
+#floors{display:grid;gap:4px}
+.fl{position:relative;height:min(66vw,400px);overflow:hidden;background:#120804}
+.fl img{width:100%;height:100%;object-fit:cover}
+.fl::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(24,11,5,.92))}
+.fl h3{position:absolute;z-index:3;left:18px;right:18px;bottom:16px;font-size:clamp(25px,3.4vw,42px)}
+.fl u{will-change:transform;position:absolute;z-index:2;top:0;bottom:0;width:50.2%;background:url(img/door.webp) 0 0/200% 100%;transition:transform 1.25s cubic-bezier(.7,0,.15,1);transform:translateX(-102%)}
+.fl u+u{right:0;background-position:100% 0;transform:translateX(102%)}
+.js .fl:not(.on) u{transform:none}
+.fl .grid{position:absolute;z-index:1;right:14px;top:14px;width:min(30%,150px)}
+.fl.on .m1{animation:m1 6s ease-in-out 4}.fl.on .m2{animation:m2 6s ease-in-out 4}.fl.on .m3{animation:m3 6s ease-in-out 4}
+@keyframes m1{0%,8%,92%,100%{transform:none}22%,78%{transform:translateX(34px)}}
+@keyframes m2{0%,22%,78%,100%{transform:none}36%,64%{transform:translateY(-26px)}}
+@keyframes m3{0%,36%,64%,100%{transform:none}48%,52%{transform:translateX(-34px)}}
+@media(min-width:801px) and (max-width:1200px){.ban p{font-size:18px}}
+@media(min-width:861px){.build{grid-template-columns:4fr 8fr}.build .top{position:sticky;top:calc(var(--bar) + 60px);align-self:start}.tower{grid-template-columns:78px 1fr}.lift{height:104px;font-size:40px}.lift span{width:48px;height:54px}.fl h3{left:28px;bottom:24px}}
+
+/* gallery */
+.day{height:320vh;height:320svh}
+.stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:18px;padding:24px 0 18px}
+.stage h2,.times{padding:0 var(--pad)}
+.frame{position:relative;overflow:hidden}
+.frame>*{position:absolute;inset:0;width:100%;height:100%}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .im,.frame .edge{will-change:clip-path}
+.frame .edge{background:var(--metal)}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-weight:300;font-size:16px}
+.times li::before{content:"";display:block;height:3px;margin-bottom:8px;background:var(--metal);transform:scaleX(var(--p,1));transform-origin:0}
+@media(min-width:861px){.stage{grid-template:1fr auto/5fr 6fr;column-gap:72px;padding:36px max(var(--pad),calc((100vw - 1280px)/2 + 64px))}.stage h2,.times{padding:0}.stage h2{align-self:center}.frame{grid-area:1/2/3/3}.times{align-self:end}}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:40px var(--pad) 12px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{margin:0;flex:0 0 min(78vw,430px);scroll-snap-align:start}
+.reel .fr{padding:4px;box-shadow:none}
+.reel img{aspect-ratio:1}
+.step{display:flex;gap:12px;padding:16px var(--pad) 70px}
+.step .btn{width:54px;padding:0;display:grid;place-items:center}
+.step .btn::after{display:none}
+
+/* map */
+.loc{display:grid;gap:26px 56px}
+.loc .hd{display:grid;gap:16px}
+.mapbox{position:sticky;top:var(--bar);z-index:4;margin:0 calc(var(--pad)*-1);padding:4px 0;background:var(--metal);box-shadow:0 18px 30px rgba(12,5,2,.6)}
+.map{position:relative;height:46vh;height:46svh;min-height:270px;overflow:hidden;background:#f7e8c6;cursor:pointer}
+.world{position:absolute;left:0;top:0;width:1800px;height:2904px;transform-origin:0 0}
+.world svg{position:absolute;inset:0;width:1800px;height:2904px;max-width:none;overflow:visible;pointer-events:none}
+.go .world,.go .pin,.go .rn{transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.world path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.world .park{fill:#ead29a}
+.r1{stroke:#fff;stroke-width:7}.r2{stroke:#fff;stroke-width:13}.r3{stroke:#dba953;stroke-width:17}
+.rl{stroke:#3b2215;stroke-width:13}.world .rl2{stroke:#f7e8c6;stroke-width:8;stroke-dasharray:22 22;stroke-linecap:butt}
+.way{stroke:#3b2215;stroke-width:21;opacity:0;transition:opacity .4s}
+.way.on{opacity:1}
+.metro{stroke:#3b2215;stroke-width:5;stroke-dasharray:1 20}
+.lead{stroke:#1d0f08;stroke-width:3;stroke-dasharray:1 8;vector-effect:non-scaling-stroke}
+.rn{position:absolute;left:0;top:0;font-weight:600;font-size:13px;line-height:1;white-space:nowrap;pointer-events:none}
+.rn span{display:block;transform:translate(-50%,-50%) rotate(-89deg);color:var(--brown);background:#f7e8c6;padding:3px 7px;border-radius:9px}
+.pin{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.pin i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--wood);box-shadow:0 0 0 3px #fff;transition:transform .35s}
+.pin span{position:absolute;bottom:20px;left:0;transform:translateX(-50%);white-space:nowrap;background:var(--brown);color:#fff;font-weight:700;font-size:14px;line-height:1.2;padding:8px 12px;opacity:0;transition:opacity .3s}
+.pin.on{z-index:3}.pin.on i{transform:scale(1.5)}
+.pin.on i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wood);animation:ping 1.8s ease-out infinite}
+@keyframes ping{100%{transform:scale(2.8);opacity:0}}
+.pin.on span{opacity:1}
+.pin.soon i{background:#fff;border:3px dashed var(--wood)}
+.pin.home{z-index:4}
+.pin.home i{border-radius:0;width:26px;height:26px;left:-13px;top:-13px;background:var(--gold);box-shadow:0 0 0 3px var(--brown);transform:rotate(45deg)}
+.pin.home span{opacity:1;bottom:auto;top:50%;left:28px;transform:translateY(-50%);background:var(--brown);padding:9px 12px}
+.pin.home img{width:86px;height:27px;max-width:none}
+.pin.home.flip span{left:auto;right:-16px;top:auto;bottom:22px;transform:none}
+.near{display:grid;gap:22px}
+.near svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.near h3 svg{width:34px;height:34px;stroke-width:1.3}
+.near h3{display:flex;align-items:center;gap:12px;font-size:23px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid var(--gold)}
+.near ul{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.near button{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;height:100%;padding:8px 12px;text-align:left;font-size:16px;font-weight:300;color:#fff;background:linear-gradient(110deg,rgba(112,68,38,.75),rgba(48,26,14,.75));box-shadow:inset 0 0 0 1px rgba(214,163,80,.35)}
+.near button[aria-pressed=true] svg{stroke:var(--brown)}
+.near button[aria-pressed=true]{background:var(--metal);color:var(--brown);font-weight:500}
+@media(min-width:861px){.loc{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.mapbox{grid-area:1/2/4/3;margin:0;padding:5px;top:calc(var(--bar) + 24px)}.map{height:min(74vh,720px)}.loc .act{grid-column:1}}
+
+/* layouts */
+.lay{display:grid;gap:22px 40px;align-items:center}
+.lay .t{display:grid;gap:18px;justify-items:start}
+.model{position:relative;aspect-ratio:1.3;margin:0 calc(var(--pad)*-.6)}
+.model::before{content:"";position:absolute;left:12%;right:10%;bottom:7%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,28,6,.75),transparent)}
+.model img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);opacity:0;transform:translateY(24px) scale(.95)}
+.model img.on{opacity:1;transform:none}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,440px)}
+.pick button{min-height:50px;box-shadow:inset 0 0 0 2px var(--brown)}
+.pick button[aria-pressed=true]{background:linear-gradient(105deg,#1d0f08,#4a2a18 50%,#1d0f08);color:#fff}
+.note{font-size:14px}
+@media(min-width:861px){.lay{grid-template-columns:5fr 7fr}.model{grid-area:1/2;margin:0 -40px 0 -20px}}
+
+.dev{position:relative;background:linear-gradient(180deg,#1d0f08,rgba(29,15,8,.5) 34%,rgba(29,15,8,.72) 70%,#120804),url(img/citym-900.webp) 50% 30%/cover no-repeat}
+@media(min-width:801px){.dev{background:linear-gradient(90deg,rgba(29,15,8,.92),rgba(29,15,8,.25) 75%),linear-gradient(180deg,#1d0f08,transparent 30%,transparent 70%,#120804),url(img/city-1600.webp) 50% 100%/cover no-repeat}}
+.dev .wrap{display:grid;gap:40px 72px;align-items:center}
+.dev .wrap>div{display:grid;gap:18px}
+.dev .logo{width:min(82%,440px);justify-self:center}
+@media(min-width:861px){.dev .wrap{grid-template-columns:7fr 5fr}}
+footer{background:linear-gradient(180deg,#120804,#1d0f08);border-top:1px solid rgba(214,163,80,.4);font-size:15px;line-height:1.55}
+footer p{max-width:none}
+.foot{display:grid;gap:16px;padding:24px var(--pad) 10px;font-size:13px;line-height:1.5}
+.foot b{font-weight:500}
+.foot .logos{display:grid;grid-template-columns:66px 77px auto;gap:20px;align-items:center;justify-content:start}
+.foot .logos img{display:block;width:100%;height:auto}
+.foot .logos div{display:grid;gap:4px;width:72px;font-size:10.5px;line-height:1.2;white-space:nowrap;border-left:1px solid rgba(255,255,255,.28);padding-left:20px;box-sizing:content-box}
+.foot .rera{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}
+.foot .rera>img{background:#fff;padding:5px;width:76px;height:76px}
+.foot .rera div{display:grid;gap:3px}
+.foot .legal{border-top:1px solid rgba(255,255,255,.2);padding-top:16px;font-size:12.5px;text-align:justify;text-wrap:wrap}
+.foot .end{display:grid;gap:4px}
+.foot .two{display:flex;flex-wrap:wrap;gap:0 22px}
+.foot .social{display:flex;justify-content:space-between;margin-top:-8px}
+.foot .social a{padding:13px 0;text-decoration:none}
+.foot .social a:hover{text-decoration:underline}
+@media(max-width:560px){.foot .legal{hyphens:auto;-webkit-hyphens:auto}}
+@media(min-width:820px){.foot{grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:0 32px;padding:24px 4.8vw 14px}.foot .logos{grid-template-columns:93px 108px auto;gap:clamp(20px,2.4vw,36px)}.foot .logos div{width:93px;font-size:11px;padding-left:clamp(20px,2.4vw,36px)}.foot .rera{justify-self:end;white-space:nowrap}.foot .legal{grid-column:1/-1;margin-top:20px;padding-top:16px}.foot .end{margin-top:12px}.foot .social{margin-top:12px;gap:24px;justify-self:end}}
+@media(min-width:820px) and (max-width:960px){.foot .rera b{display:block}}
+.act p{margin-top:22px;font-size:14px}
+dialog{border:0;padding:0;margin:auto;width:min(100%,470px);max-width:none;max-height:100vh;max-height:100dvh;background:#f3dcaa url(img/sun.webp) 50% 0/cover;color:var(--brown);overflow:auto;overscroll-behavior:contain;box-shadow:0 0 0 2px var(--gold),0 30px 90px #000}
+dialog::backdrop{background:rgba(16,7,3,.86)}
+dialog[open]{animation:open .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{0%{transform:translateY(46px)}}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100%}}
+.elev{position:relative;height:clamp(150px,31vh,270px);height:clamp(150px,31svh,270px);overflow:hidden;background:#150a08;border-bottom:2px solid var(--gold)}
+.pan{position:absolute;left:0;top:0;width:100%;aspect-ratio:1}
+.pan img,.pan svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pan .f{fill:#120806;opacity:0}
+.pan .l{fill:none;stroke:#f6d692;stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.elev::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(21,10,8,.7))}
+.go.elev .pan{animation:tilt 7s cubic-bezier(.45,0,.2,1) both,drift2 16s 7s ease-in-out infinite alternate}
+.go.elev img{animation:dawn 3.4s .3s ease-out both}
+.go.elev .l{animation:draw 1.9s calc(var(--i)*.05s) ease-in-out both,fade 1.6s 4.2s both}
+.go.elev .f{animation:lit .7s calc(1.5s + var(--i)*.34s) ease-out both}
+.go.elev .w{animation:lit .7s calc(1.5s + var(--i)*.34s) ease-out both,wink 7s calc(7s + var(--i)*.9s) ease-in-out infinite}
+@keyframes tilt{0%{transform:translateY(-54%)}100%{transform:translateY(-2%)}}
+@keyframes drift2{0%{transform:translateY(-2%)}100%{transform:translateY(-22%)}}
+@keyframes dawn{0%{filter:brightness(.3)}100%{filter:none}}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes fade{0%{opacity:1}100%{opacity:0}}
+@keyframes lit{0%{opacity:.93}100%{opacity:0}}
+@keyframes wink{0%,60%,100%{opacity:0}75%,85%{opacity:.5}}
+@media(min-width:761px){dialog{width:min(94vw,900px)}dialog[open]{display:grid;grid-template-columns:1fr 1.05fr}.elev{height:auto;min-height:590px;border:0;border-right:2px solid var(--gold)}.pan{width:auto;height:100%;left:50%;margin-left:0;translate:-50% 0}.side{align-self:center}
+@keyframes tilt{0%{transform:scale(1.35) translateY(-9%)}100%{transform:none}}
+@keyframes drift2{0%{transform:none}100%{transform:scale(1.07)}}}
+.x{position:absolute;z-index:2;right:8px;top:8px;width:44px;height:44px;background:rgba(29,15,8,.72);display:grid;place-items:center}
+form,.done{display:grid;gap:14px;padding:22px 22px 26px}
+form h2,.done h2{font-size:29px}
+label{display:grid;gap:5px;font-weight:300;font-size:15px}
+input{font:300 17px/1.2 Figtree,sans-serif;color:var(--brown);background:#fff;border:1.5px solid #7a4d26;border-radius:0;height:50px;padding:0 14px;width:100%;appearance:none}
+input[aria-invalid=true]{border:3px solid var(--brown)}
+.err{font-weight:600;font-size:15px}.err:empty{display:none}
+.fine{font-size:14px;line-height:1.45}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header>
+<a href="#top" aria-label="Gurukrupa Square, back to top"><img src="img/logo.svg" width="115" height="36" alt="Gurukrupa Square"></a>
+<nav aria-label="Sections"><a href="#overview">Overview</a><a href="#highlights">Highlights</a><a href="#gallery">Gallery</a><a href="#location">Location</a><a href="#layouts">Layouts</a></nav>
+<button type="button" class="btn" data-ask="Enquire about Gurukrupa Square" data-src="header">Enquire now</button>
+</header>
+<main id="top">
+<section class="show play" id="show" aria-roledescription="carousel" aria-label="Why Khar West">
+<div class="rail" id="rail" tabindex="0" role="group" aria-label="Three banners">
+<div class="ban now"><picture><source media="(max-width:800px),(max-aspect-ratio:1/1)" srcset="img/b1-800.webp"><img src="img/b1-w.webp" width="2300" height="1150" fetchpriority="high" alt="Gurukrupa Square rising into a golden evening sky"></picture>
+<div><h1><span>Work. People. Possibilities.</span><span>All in one square.</span></h1><button type="button" class="btn" data-ask="Enquire about Gurukrupa Square" data-src="banner-main">Enquire now</button></div></div>
+<div class="ban"><picture><source media="(max-width:800px),(max-aspect-ratio:1/1)" srcset="img/b2-800.webp"><img src="img/b2-w.webp" width="2300" height="1150" loading="lazy" alt="A train streaking past Gurukrupa Square at night"></picture>
+<div><h2>At the heart of every connection.</h2><p>Khar Railway Station, S.V. Road and Linking Road are close by, with the Linking Road Metro Station upcoming.</p><button type="button" class="btn" data-ask="Book a site visit" data-src="banner-connectivity">Book visit</button></div></div>
+<div class="ban"><picture><source media="(max-width:800px),(max-aspect-ratio:1/1)" srcset="img/b3-800.webp"><img src="img/b3-w.webp" width="2300" height="1150" loading="lazy" alt="The lit café on the ground floor of Gurukrupa Square"></picture>
+<div><h2>From boardroom to taproom.</h2><p>Khar Social, Doolally, The Habitat and 3&nbsp;Wise&nbsp;Monkeys are around the corner. The café is downstairs.</p><button type="button" class="btn" data-ask="Get project details" data-src="banner-social">Get details</button></div></div>
+</div>
+<div class="dots" id="dots"><button type="button" aria-label="Banner 1: Gurukrupa Square" aria-current="true"><i></i></button><button type="button" aria-label="Banner 2: connectivity"><i></i></button><button type="button" aria-label="Banner 3: social life"><i></i></button></div>
+</section>
+
+<section class="sun" id="overview"><div class="wrap over">
+<div><h2>A place where possibilities come together.</h2>
+<b>Workspaces that inspire ideas and a neighbourhood that keeps everything within reach.</b>
+<p>Welcome to Gurukrupa Square. A 9-storey commercial development in Khar West, bringing together 50+ boutique office spaces, restaurants and the energy of one of Mumbai’s most vibrant neighbourhoods. With office spaces starting from 280 sq. ft., it’s a place designed around the many ways business happens.</p></div>
+<div class="fr"><picture><source media="(max-width:800px)" srcset="img/street-800.webp"><img src="img/street-1400.webp" width="1400" height="1027" loading="lazy" alt="People arriving at the ground-floor café at golden hour, with offices lit above"></picture></div>
+</div></section>
+
+<section class="night" id="highlights"><div class="wrap build">
+<div class="top"><h2>The details make the difference.</h2><p>Project highlights</p></div>
+<div class="tower"><div class="shaft"><div class="lift" aria-hidden="true"><span id="lift">9</span></div></div><div id="floors">
+<div class="fl" data-n="9"><picture><source media="(max-width:800px)" srcset="img/h9-800.webp"><img src="img/h9-1300.webp" width="1300" height="925" loading="lazy" alt=""></picture><u></u><u></u><h3>9 storeys</h3></div>
+<div class="fl" data-n="7"><picture><source media="(max-width:800px)" srcset="img/h7-800.webp"><img src="img/h7-1300.webp" width="1300" height="909" loading="lazy" alt=""></picture><u></u><u></u><h3>Premium glass façade</h3></div>
+<div class="fl" data-n="5"><picture><source media="(max-width:800px)" srcset="img/h5-800.webp"><img src="img/h5-1300.webp" width="1300" height="910" loading="lazy" alt=""></picture><u></u><u></u><h3>50+ office spaces</h3></div>
+<div class="fl" data-n="3"><picture><source media="(max-width:800px)" srcset="img/h3-800.webp"><img src="img/h3-1200.webp" width="1200" height="797" loading="lazy" alt=""></picture><u></u><u></u><h3>Boutique offices</h3></div>
+<div class="fl" data-n="G"><picture><source media="(max-width:800px)" srcset="img/hg-800.webp"><img src="img/hg-1300.webp" width="1300" height="910" loading="lazy" alt=""></picture><u></u><u></u><h3>Elegant driveway</h3></div>
+<div class="fl" data-n="P"><picture><source media="(max-width:800px)" srcset="img/hp-800.webp"><img src="img/hp-1000.webp" width="1000" height="700" loading="lazy" alt=""></picture><svg class="grid" viewBox="0 0 112 88" aria-hidden="true"><path d="M3 2v84M109 2v84M3 30h106M3 58h106M3 86h106" stroke="#f6e3b8" stroke-width="2" fill="none"/><g fill="#f6e3b8"><rect class="m1" x="8" y="8" width="28" height="18" rx="3"/><rect class="m2" x="8" y="36" width="28" height="18" rx="3"/><rect class="m3" x="76" y="36" width="28" height="18" rx="3" opacity=".6"/><rect x="42" y="36" width="28" height="18" rx="3" opacity=".6"/><rect x="8" y="64" width="28" height="18" rx="3" opacity=".6"/><rect x="42" y="64" width="28" height="18" rx="3" opacity=".6"/><rect x="76" y="64" width="28" height="18" rx="3" opacity=".6"/></g></svg><u></u><u></u><h3>Puzzle parking</h3></div>
+</div></div>
+</div></section>
+
+<section class="night" id="gallery" aria-label="Project gallery">
+<div class="day" id="day"><div class="stage">
+<h2>Every corner has a story to tell.</h2>
+<div class="frame">
+<picture><source media="(max-width:800px)" srcset="img/day-800.webp"><img src="img/day-1300.webp" loading="lazy" width="1300" height="1614" alt="Gurukrupa Square seen from the street through trees"></picture>
+<div class="edge"></div>
+<picture class="im"><source media="(max-width:800px)" srcset="img/dusk-800.webp"><img src="img/dusk-1300.webp" loading="lazy" width="1300" height="1733" alt="Gurukrupa Square at golden hour from across the road"></picture>
+<div class="edge"></div>
+<picture class="im"><source media="(max-width:800px)" srcset="img/night-800.webp"><img src="img/night-1300.webp" loading="lazy" width="1300" height="1733" alt="Gurukrupa Square after dark from above"></picture>
+</div>
+<ul class="times"><li>Street view</li><li>Golden hour</li><li>After dark</li></ul>
+</div></div>
+<div class="reel" id="reel" tabindex="0" role="region" aria-label="Close-up renders">
+<figure><div class="fr"><img src="img/sign-800.webp" loading="lazy" width="800" height="800" alt="Gurukrupa Square signage on the glass façade"></div></figure>
+<figure><div class="fr"><img src="img/cafe-800.webp" loading="lazy" width="800" height="800" alt="Inside the ground-floor café"></div></figure>
+<figure><div class="fr"><img src="img/steps-800.webp" loading="lazy" width="800" height="800" alt="Steps leading up to the lit café"></div></figure>
+<figure><div class="fr"><img src="img/drive-800.webp" loading="lazy" width="800" height="800" alt="A car on the driveway beside the building"></div></figure>
+</div>
+<div class="step"><button type="button" class="btn" id="prev" aria-label="Previous image"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 4 7 11l7 7"/></svg></button><button type="button" class="btn" id="next" aria-label="Next image"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m8 4 7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="location" class="night"><div class="wrap loc">
+<div class="hd"><h2>Khar has a way of bringing everything closer.</h2>
+<p>From everyday essentials to favourite neighbourhood spots and important business destinations, Gurukrupa Square puts you right where you need to be.</p>
+<p>Tap a name to find it on the map.</p></div>
+<div class="mapbox"><div class="map" id="map" role="img" aria-label="Map of Khar West showing Gurukrupa Square between S.V. Road and the railway line"><div class="world" id="world"><svg viewBox="0 0 1800 2904" aria-hidden="true"><path class="park" d="M408 1937l-6 33l59 8l4-34l-57-7M145 2909l-31 20l-27 25l26 50l63-34l-31-61M183 2134l49 0l0 48l-49 0l0-48M434 2128l-57-13l-6 31l55 12l8-30M153 2719l47 5l-7 66l-48-6l8-65M219 2464l10-11l18-10l30-4l19 2l14 7l7 10l1 13l-5 12l-15 10l-20 5l-37 2l-8-1l-12-10l-5-11l3-14M789 2194l-14 70l4 8l31 14l-21-92M170 2899l27 59l46-23l-31-53l-42 17M30 2784l-1-18l7-30l30-2l4 38l-11 25l-29-13M89 2754l1 22l55 8l4-34l-33 0l-27 4M1643 2887l-16-28l-13-13l-7-1l-8 3l-5 5l-36 57l85-23M1460 2000l26 5l-2 8l28 6l-6 45l-74-27l28-37M1786 2102l33 0l0 23l-21 12l0 8l-11 0l-1-43M1257 2110l18 77l31-41l-49-36M1848 2372l-111-4l-5 92l78 2l35-33l3-57M1244 2450l40 8l-21-76l-5-1l-5 38l-6-1l-3 32M1492 2230l32 6l0 51l-34 1l2-58M1777 1960l3-5l82 1l4 10l0 36l-6 3l-79 5l-3-3l-1-47M246 1276l0 96l68 0l1-96l-69 0M542 1775l-78-6l-8 107l88 8l4-5l6-70l-12-34M499 1792l-11 7l-5 9l-3 38l4 10l12 6l15-1l8-6l4-8l3-39l-4-10l-11-6l-12 0M627 1118l11-6l10 0l12 3l8 8l5 9l1 12l-5 13l-6 7l-9 5l-12 1l-13-5l-7-6l-5-10l-1-12l3-10l8-9M1523 1826l34 1l13 64l-5 6l-42-2l0-69M1826 1829l-89 2l-1 61l64 4l2-22l23 0l1-45M323 190l-108-21l52-107l73 53l-17 75M157 603l68 3l6-114l-68-2l-6 113M461-98l76 10l-4 72l-78-11l6-71M823 940l-2 43l27 1l3-48l-28-4l0 8M267 43l72 55l24 11l9-50l11-4l14-163l-50-6l-80 157M466 214l-34 18l-32 30l71 5l-3-56l-2 3M365 170l-6 42l51-41l-45-1M1398 394l41 26l-39 48l-36-33l34-41M992 833l39-1l49 5l-6 48l-85-4l3-48"/><path class="r1" d="M467 2025l12-140M392 2809l-93-2l-31 3l-40 7l-28 12M-85 2942l52-33l29-110M247 2938l42 77M247 2938l91-46l41 75M-294 2511l179-11l140-5l176-14l8-5l-4-5l-3-26l-8-261l-13 0l0-54l54 1l1 93l198 18l82-1l78-23l3-76l9-105M334 2476l16 88l20 94M345 2290l-20 108l-2 28l9 32l2 18l-9 9l-32 13l-38 6l-19 0l4 87l110-27M444 2797l32-32l34-4l39 2l58 16l87 9l75 30l8 6M704 2712l-16 110M392 2809l2 12l14 7l6 39l24 12l58 3l7 74M444 2797l9 4l45 7l127 4l63 10l31 17l143 111M610 2612l1-190l-5-127M345 2290l19-135l26-135l19-142l147 11M238 1436l-15 278l-1 101l-22 266l-1 49M93 2081l-69 5l-67 11l-48 20l-17-2M-19 2496l-24-399M611 2422l127-7M813 2668l34-30l33-36l23-38l16-48M685 2137l-30 10l-58-5M719 2220l-30 6l-95-8M780 2087l-58-9l-50-14l-20-11l-46-16l-65-8M533 2095l-333-14l-107 0M447 2643l2 37l-9 35l-4 27l8 55l-15 0l-37 12M78 2826l-10 29l1 31M335 2665l5 108M344 2776l70 16l9 8M346 2018l33-478l7-65M89 2007l452 22M-39 2188l-111-3M24 2086l3 104l9 85M434 2242l22-151M100 2392l-126 7M198 2363l305-1M332 2458l98-8l61 0M298 2086l-4 144M744 2860l33-36l61-14M864 2090l-16 147l-2 145M-191 1265l42 52l32 34l116 9l10 4l0 13l-31 55l36 170l-7 45l-22 61l-23 88l-17 32l-16 15l-73 46l-37 67M-90 2045l96-13M714 1874l8 204M549 2763l4-20l16-35l-10-88M821 2663l31 14l55 17l19 13l29 9l25 6l28-2M772 2744l10-47l24-21M579 2881l1 69M610 2540l-118 1M625 2812l-6 48l-11 23l1 34l-7 37M-77 1978l68-1l20 3l69-7M209 2476l4-10l12-15l22-11l37-3l20 2l26 9M769 2818l11-67M345 2536l66-5M719 2839l-38 60M848 2294l55 6l31-4M924 2197l21 183l-92 12M650 2377l91-5M75 2637l3 78M-43 1977l-1-20l13-2l33 7l-2 16M-17 2037l-11-61M277 2018l15-300l18-268M247 2938l-7 7l-161 88M146 2010l1-29l-17-12l-2-7l11-42l33 6M147 1981l1-6l16-19l8-30M408 2642l-10-89M18 2803l-8 35l28 14M182 2055l43 2l0 25M77 3028l161-88l9-2M28 2086l0-23l2-6l5-4l33-1l6-4l2-7l14-1M11 1962l-36-10l3-14l40 8l1 4M942 2079l-74 11l-80-2M595 2187l-19-2l-4 24l13-1l2-9l8 0M-40 2178l33-3l1-23l-15-3l-7 4l0 24M1662 2357l213 1l77-21l40-26l42-54l25-64M1588 2656l0-179l6-196l16-1069M1800 2275l77 1M1730 1953l41-1l-14-16l-27-14M1663 1975l67-1M1726 2089l159 5M1727 2023l102 1l58-4M1771 2090l0-67M1380 2300l-16-68l28-27l48-65M1416 2043l-39-33l50-60l-37-29l33-45l12-7M1594 2118l-146-31l-19 1l-16 6M1346 2132l-100-84l-11-25l2-13l7-41l9-17l73-86l-31 6l-20 17l-1-29l5-13l35-9l21-29l8-6l6 4l1 11l35-5M1588 2477l-59-4l-2-181l3-58l27 0l5-3M1507 2101l16-80l6-11l-73-16M1527 2292l-147 8M1528 2443l-182 18l-64-239M1395 2385l-15-85M1329 2393l198-20M1392 2205l138 29M1304 2191l35 27l25 14M1444 2660l-9-60l-4-50l-5-8l-16-11l-3-29l42-2l-5-49M1395 2554l-36-6l-27 0l-35 7l-111 15M1391 2074l74-95l-38-29l11-110l-6-76l22-4l8-7l41-3M1875 2706l-91 96l-22 7l-17 1l-39-10l-8-8M1158 2580l-59 3l-20-8l-13-12l-26-59l-23-133l2-12l44-97l4-15M880 2992l18-16l4-10l16-7l102 6l11-5l29-83l-6-57l-5-11l-5-4l-16-4l-15-25M1321 2012l-48 60M1663 2063l64-1M1271 1929l15 19l6 15l0 7l-13 24l-36 49M1436 1858l46 2l2 74l-8 24l-15 18M1570 2764l-22 58l-19 29l-49 57l3 14M919 2508l55-26l8-8l-4-38l-11-58M1318 2136l-40 56l-28-101l6-7l78 65M906 2962l-5-38l-8-20l-11-58M934 2782l6-33l7-9l8-24M1122 3004l4-39l-2-15l-17-45l-11-10l-36-18M1126 2394l-18 2l-39 10l-46 5M1113 2418l-48 12l-39 3M1027 2342l15 0l66-14M1721 2547l153-129M1694 2553l-4-8l0-31l-31 0l0 28l31 0M1723 2470l-25 0l0 38l24 0M1659 2542l-1 77M1659 2514l3-157M1801 2357l-1-82M906 2324l2 62M1356 1646l-134 228l-8 63l-5 7l-14-2l-5 21l-5 3M1200 2323l-12 62M1258 2367l8 14l17 65M1248 2176l-16-72l-15 2l-3 4l10 66l-24 147l54 11l3 3l1 30l-20 75M1705 2119l1-39l-32 2l-1 34l26 8l6-5M1724 2136l-8 0l-5 9l-10 1l-27-13l-21-1M1820 2464l-3 81l18 19M1434 2581l-30 1l-14 10l2 20l6 8l6 15l3 4l15 5l8 20M1729 2254l-27 3l-1 53l27 2M1311 2105l66-95M1451 2522l-2-22l40-2M1663 2021l64 2M1728 2274l72 1M903 2300l-3-61M1588 2656l-5 58l-13 50M1530 2239l30 1l0 34l-32 3M1407 2639l-34 23l4 20M1652 2233l10 2l4 3l-4 119M1823 2669l-4-12l40-81l3-2l47 20M939 1954l3 125M772 1485l-25-11l-14-18l-34-77l6-95l19-135M812 1044l-76-10l-76-6l-72-13l-14 118M649 1101l22-177l8-137l25-304l34-142l25-140M748 790l-4 136l-20 223M524 1508l24-163l26-212M91 1117l-9-196l-13-188M374 766l-2 119l-19 159M21 1097l-6-201l-13-190M57 1106l-10-198M311 1445l15-51l-18-378l-6-253l9-146l-220-9l-73-8M482 1287l-163-74l-72-39l-88-34l-138-43M926 1382l-78-3l0 435M25 1265l-105-3l-37 10l-74-7M670 1627l9-4l117-15M782 1697l67 0l118-27M106 1800l-8-30l-4-8l-8-3l-7-34l-4 0l-15 29l-30-32l-45-14M243 1318l-124-31l21-28l19-119l-15-398l22-354l82 6l-15 220l-6 143l7 226l13 191l-6 257l-3 5M195 1430l-23 280l-8 52l-2 9l-9 5l-43 1M-21 888l6 132M662 1515l8 112l24 27l12 21l-27 48l-1 14l-120 43M597 1521l45-343M613 1416l41 6l10 7l2 13l-4 73M699 1379l-79-32l-34-6l-38 4M183 1806l-6 40l-6 18l-32 56M546 1503l0 9l16 72l28 63l17 27M677 1879l1-142M738 1507l5 107M562 1584l105-10l73-13M706 1675l10-4l79 6M961 1135l-91-13l-18 169l-4 88M457 1366l42-12l49-9M699 1687l19 16l30-6l34 0M448 1571l-37 291l-2 16l-4 0M670 1627l-70 53l-64 42M411 1073l-16 341l-17 65M502 888l-46 41l-23 31l-22 113M616 784l-28 231l-90-11M219 1856l27 1l1 9l-29 0M184 1303l-4 74l2 52M-53 1823l31 5l5-3l2-21l-25-6M678 1747l32-12l72-2M311 1067l-33 0l1-16l31-1M336 1030l3-37l12 1l-1 28l-13 0M131 1334l-28 6l-17 8l-10-12l0-6l13-13l37-7M360 1819l25 2l2 2l-3 18l-25-2M245 1137l-24 1l-1 16l16 2l4-19M345 1225l14-23l-1-5l-18-12l-10 14l0 4l20 13M698 1568l4 25l4 1l15-4l-4-25M324 1346l34-2l2-2l-2-15l-34 1M800 1094l-33-1l1 11l31 1M872 1102l-26-1l1-22l17 0l2 3l-5 20M849 1636l39-1l1 11l-40 2M377 1571l-35 0l-1 14l35 3M380 1529l-33 0l0 10l32 1M405 1209l-33-1l-4-4l3-9l35 1M574 1613l-28 14l-7-8l30-17M616 1389l-36-5l-2 3l2 11l15 4l3 12l15 2M370 1666l66 6M-55 1828l71 11l-1 18M38 1860l5-26l-15-3l-1-14l-22-3l-6 40l39 6M80 1904l37 7l22 9M287 1802l32 2l1-15l-32-3M297 1636l39 2l0-14l-38-2M418 1813l-26-2l0 10l25 3M783 1813l-63 9l-6 52M664 1105l25-27l10 12l-23 25M812 1036l80 7l0 11M446 1451l-27-2l1-10l26 0M799 1430l21-1l6 3l0 4l-12 24l-15 0M1887 1822l-157-1M1671 1892l10-52l3-40l-2-56l-3-31l5-6l45-3M1729 1907l-54-11l-4-4M1888 1951l-117 1M1241 1409l32 6l25-5l16-7l15-12l5-29l6-6l135-35l42-3l28 4M1356 1646l254-434M916 1825l8-143l33-224l-2-13M968 1090l34 32l12 19l4 29l-17 148M1577 1676l-6 17l-9 3l-43-6l-18 6l-25-9l-22 3l-2-35l-4-7l-9-3M1432 1692l22-2l8 63M1623 542l-13 670M1278 1359l-26-13l-29-10l-2-3l-2-15l-6-11l-1-96l-11-34M1615 1015l-13 2l-7 10l-8 61l-10 31l-54 15l19 69M1392 1686l-6 78l-65 18M1192 1541l142 40M1379 1859l-54 76l-15-1l-12 3l-12 11M1349 971l-5 4l-2 20l-10 4l-44 3l-22 10l-64 6l-1 78M922 1718l20-3l8 6l-11 81M1326 1866l110-16M1554 1576l-44 17l-22 16l-35 13l-13 8l-15 16M1669 1106l286-481M881 945l0 53l8 4l76 5M1390 1716l24 2l18 46M1429 1174l71-4l7-7M1845 1390l48-25l4-3l1-6l-4-12l-16-29l-28-16l-8-1l-11 1l-16 9l-9 1l-8-14l0-11l22-17l21-10M1327 1633l-44 78l-28-16l18-38l11-3l16-30M1866 1435l-39-85M1802 1158l-10-1l-12-39l3-48M1471 999l-67 12M1438 1005l42 152M1800 1505l-23-28l-8-26l2-25l19-2M1812 1728l-83 1M1866 1435l-77 79l-60 14M1568 1628l0 12l8 23l1 13l26 4M926 1382l-10 51l-19 46M1356 1646l-140-55M1392 1686l2-33l-38-7M1745 1211l39 77M1668 1286l53 4l3 58M920 1756l-34 2l2 11l31-1M1943 1394l-112-190M891 1118l-13-2l1-14l5-11l11 2l-5 32M1824 1200l-22-39l3-5l6 0l21 40l-1 8l-7-4M1667 1230l90-22l74-4M1492 1052l-20 5l-2 3l30 110M1483 1108l21-7l-7-37M1445 1350l-1 10l20-1l0 8l6 3l-1 17l11 1l6-68M1491 1320l2 36l3 3l15-3l-2-38M1231 1130l7 25l-16 4l-21 18M1372 1125l0 61M1391 1124l0 64M1346 1071l1 45l20 8M1201 1073l90 0M1283 1711l-12 22l7 14l7 1l9-21l-34-18l-8 12l19 12M1221 1597l76 33M1431 1213l31-1l5-32l47-5l10 3l9 39l16 54l19 13M1453 1500l94-164l49 18l12 2M1547 1336l53-91M1716 1705l5 97l-8 102M1553 1309l-30-15l-6 15l15 6l7-13M1798 1363l-15-23l-10 4l-2 4l28 43l23-10l17-3M1662 1921l68 1M1463 968l23 86M926 1382l17-110M986 1380l-60 2M1774 1207l14 28l17-8l5-7l0-4l-32-1M1814 1664l-2 64M1888 1728l-76 0M1724 1528l-2-18l-12-4l-2-43M843 217l-80-16l-230-36l-65 5l-102-3l-4 5l-12 90M396 264l33-35l16-11l24-8l-1-40M638 480l52-262l3-85l8-77l124 17l23 9M535 103l158 30l153 18M830 641l-136-9l-383-15l17-291l7-4l52 2M827 692l160 11l95 3M831 432l-111-13M701 56l10-131M982 947l-167-18M750 278l91 4M748 790l11-152l5-148M638 480l-22 304M1076 758l-259-14M420 900l10-36l16-92l17-455M837 342l-99-1M848 416l80-2l32-13l7-12l10-84l-5-61M90 561l13-118M166 388l-85-6M164 332l86 8l1-30M166 388l-2-56l6-55l4-5l7-3l110 16l12-4l12-25l35 6l182 11M396 321l-1 144l-21 301M808 928l-209-8l-97-32M91 608l-6 128M64 432l-26-10l-42-25l-31-29l-40-28l-1-10l24-43l11-90M601 337l12-84M462 373l67 0M286 456l7-138M662 347l-130-18M315 256l-7-6l-157-24M158 211l-85-52l-28 28l-12 6M19 595l-43-11l-167-23l-39-12M-77 592l6 31l21 18l14 34l4 5l10 5M-29 694l-42-5l-19 6l-46 1l-3 14l-6 0l0 7l-3 1l4 23M422 168l-67 51M174 272l9-31l-22-5l-4 2l0 12l21 5M286 456l-1 15l-17 3l-2 3l-2 34M703 26l-72-10l4-16l70 8M546 16l76 3M548-28l72 3l3 3l-4 83l-74-1M853 136l43 2l6 7l-6 35l-44-3M702 42l-69-8M297 254l-4 3l-2 19l10-2l6-10l2-8l-12-2M240 240l6-38l61 7l2 4l-5 36M62 522l-20-2l-2 13l20 1l3-17M97 501l-26-3l-1-11l2-3l26 3M8 787l32-2l-1 11l-31 3M74 806l-29 2l0 10l30-1M433 846l-35-2l0-18l38 0M873 695l-3 21l-44-1M74 804l-25 2l-2-10l2-2l18-1l1 12M9 816l-29 2l-2-3l2-8l29-2M231 869l-34 0l-3-3l1-12l35-2M431 965l-29-11l0-5l5-6l29 13M366 940l-25-4l-2-8l29-1M41 555l-9-1l-9 35l9 3l3-8M811 860l-22-1l-2-11l2-2l23 1M739 999l-41-5l3-18l39 2M149 557l-1 40l-4 2l-46-3l0-40l57 1M157 533l-24-2l3-38l3-3l22 2M808 71l0 27l15 1l2-26M-70 350l36 26l13 15l40 28l37 19l7-1M833 106l-22 1l-5 40M493 63l5-80l-16-2l-2 23l-13 2l-1 28l11 3l-2 24l18 2M527 24l0-36l-17 0l-2 28l19 2M523 30l-19 0l0 32l20-1l1-28l-2-3M603-26l-3 88M576-27l-5 88M554 60l4-88M802 44l2-22l-21-3l-2 3l3 19l65 7M827 518l-27-1l0 10l27 1M354 262l-1 18l-15 2l-3 12l-11-1l0-20l8-1l2-6l93 4M409 207l3 6l-27 26l-3 0l-11-16l-4-9l16-15l5 1l10-10M359 223l0 27l5 1l2 3l23 2l4-2l16-21l33-21M500 168l-1 19l-26 0l-1-12l28-1M654 393l-51-6l-2 28l48 5M1355 441l-49-37l-7-2l-41-39l-12-21l1-26l14-75l8-21l19-80l8-17l0-11M1647 36l29-5l5 2l13 23l9 7l4 20l10 5l5-1l7-13l-3-15l-15-21l-14-3l-10 7M889 415l-4-112l20-69M1380 51l14-181M1468 342l114 39l38 18l14 2M1016-27l78 10l-2-66l20-173l30-82l18-101M987 112l32-150l6-63M926 99l36-202M1774 31l-8-19l9-99M1483-12l-61-1l-36-8l-104-5M1659 93l64 37l35 28l3 11l-2 28l-10 101M1249 665l-79-62M1346 676l-85-72l-89-67M1241 710l-71-50M1551 292l0 79M1391 386l-21-22l-10-22l6-77M1423 562l-202-160M1390 629l-187-151M1423 562l15 10l11-65l-94-66l36-55l66 40l-8 81M1288 110l-36-4l-4-14l4-21l30-97l24-113l23-161M1851 110l-11-10l-22-9l-7-7l7-51l-58-3M1742 578l23-54l27-85l10-16l50-54l4-49M1089 484l24-95l3-57l-33-3M1258 812l47 0l87-43M1288 110l22 4l26 25l20 6l118 5M1088 647l-14 132M1242 798l5 58l14 58l3 24M1860 626l-5 42l-7 28l-32 72l-12 21l-13 13l-15 1M1418 639l-58 75l-66 56l-46 24l-8 0M1509 827l41 9l67 6M1758 690l40 12l29-1l17 6l8-3l20 8M1620 399l3-61l6-19l6-5M1079 121l7 31l31 26l4 11l0 15l-11 63M1552 173l62-4M1604 171l10 54l3 57l-4 15M1355 818l5 26l21 8l14 59M985 246l28-48l13 5l6-2M1058 461l-46-18l-26-18M1321 257l7-42l-21-2l-3 16l-6 5M922 876l7-67M1803 125l-11-46l18-2M1458 419l3-73M1697 264l31 1l4-40l-12-70l-4-3l-18 4l10 69l24 0M1478 966l19-8l49-10l23 5l17 8l29 0M1421 860l17 6l25 102l-14 4M1467 282l11-220l-38-2l-28 8M1117 107l-23-124M1355 818l56 8l10 34M1183-220l-26 204l-5 50l10 18l-9 52M1549 226l23 2l3-3l11 1l4 28l-16 0l-2-26M1355 818l-27 8l-46 22M1002 604l52 21l4-1l8-24l-55-22M1056 468l-39-14l-21 35l4 5l47 20M1029 538l78 33l5-3l3-18l-19-4l-7 17M1031 797l5 11l-5 21l-13-1l3-27M923 415l-26 55l39 18l-10 18M1001 436l-18 30l-24-8M859-39l31 2l1-22l-17 0l-2 21M858 44l33 2l-1 16l-12 1M858 40l30-2l-1-18l-29 0M1794 95l-13 4l-12-39l-4-29M1769-24l-17-3l-13-31l23-18l14-2M1762-24l2-15l-8-18l12-9l2-12M1867 602l-44-7l-2-5l13-21l40 8M1874 442l-40 80l13 8l23-41l9 0l5-12M1553 131l-17-1l-15 6l-18-1l-3 3l3 26l16-4l4-5l7-2l4-6l19-1M1494 98l60 2M1555 91l28 2l-3 57M1214 487l15-23l-1-24l-14-11l-12 13l11 11l-12 15l17 14M1297 552l21-24l17 11l1 4l-19 26M1204 563l17-22l3 0l9 9l-15 23M1207 564l-14 17l-16-13l-3-13l4-5l4 0l23 16M1249 698l26 4l3-18l-32-6M1400 544l-19 25l-9-5l20-27M1486 348l13-32l12 5l-8 22l-13-4M1419 260l5-59l-1-3l-26-2l-2 12l11 4l-1 16l-15 0l-1 27M1210 567l-12 18l12 11l15-18M1261 914l41-1l22-7M1188 617l16-21l9 4l-15 25M1190 675l-2 28l-16 0l-2-30l3-1l17 8M1378 619l-13 22l9 4l10-13l-9-8M1330 422l20-28l26 15M1281 172l29 0l2-4l0-19l-15 9l-7 15M1370 150l-3 26l-10 0l-1-31M1336 668l21-24l12 10l-13 20l-4 1l-13-10M1224 495l14-38l4-2l16 12l-2 28l-10 17M1252 71l26 5l6-2l6-19l-16-8M1288 110l5-58l3-2l25 5l-3 18l-27 0M1276-158l-18 132M1328-23l2-21l22 0l1 22M1779 479l18 34l3-2l8-20l-10-15l-4 0l-10 13M1760 551l4-8l11-5l12 18l-17 34M1639 306l-4 8l-2 127l-7 13l0 23l-6 32l7 16M1622 590l7-16l2-15l0-24l-4-10M1822 401l18 18l-8 18l-7-2l-13-14l14-16M1530 364l0-39l2-1l19 3M1580 294l0 44l14 0l2-42M1530 364l-10 26l11 4l9-24l-11-4M1818 406l-11-8l-20 20l5 8l22-24M1407 477l-13 18l13 10l15-17M1402 147l2-33l10 1l-1 33M1406-17l1 34l14-1l0-22l-15-2M1273 3l46 3l0 14l-51 0M1311-24l3-27l11 2l-2 25M1341-23l-2 37l13 2l4-38M1383 146l1-32l12-1l0 34M1446 149l-2 29l-32-1"/><path class="r2" d="M-155 2734l96-1l89-11l241-45l96-26l134-30l3 10l-134 27l-99 25l-282 52l-37 5l-176 3l-52 4l-34 6l-29 11l-11 24M209 2694l-12 104l3 31l-22 21l-47 20l-62 16l-10 5l-8 11l-5 2l-12 0l-8 4l-5 9l-21 71l-4 25l1 14l-9 40M-4 2799l14 1l68 26l33 8l25 0l39-6l25 1M981 2786l-143 19l-11-6l-49-41l-82-51l-84-82l-10-7l-22-1l-76 14M93 2292l3 3l18 194l26 218M746 2573l-21 10l-6 7l-6 20l-9 102M556 1889l-5 68l-10 72l-31 269l-165-8l-215-6l-37 0l2-95l-2-108l-4-48l0-26l-9-34l-2-61l24-89l23-147l11-90l7-117l-10-127l-14-55M-4 2799l-112-3l-37-5l-16-4l-19-10l-30-25l-2-9M-395 2257l44 16l348-14l16 2l46 17l12 2l60-2l475 17l82-6l62-8l33 3l15 9l23 47l65 108l37 71l-4-3l-40-75l-36-54l-53-91l-8-5l-25-3l-151 11l-96-1l-19 152l3 137l7 34l93-14l16 5l23 14l72 80l67 38l64 51l149-18l12-4l7-7l4-36l-2-48l-9-30l18 21l7 12l4 19l-3 48l-5 16l-5 8l-32 10M93 2292l0-8l-34-2l-56-17l-177 5M134 2702l-26-213l-18-193l3-4M1719 2642l207-164l120-101M1750 2690l-26-32l-5-16l11-459l-40-25l-8-12l48 27l114 3M1730 1821l0 153l-7 196M1842 2186l-112-3M1158 2580l12-3l16-7l10-12l33-229l16-53l11-21l90-123l45-58M2015 2651l-45 31l-23 32l-67 74l-40 49l-38 34l-102 66l-114-155M1639 2745l0 22l7 19l7 16l11 10M1774 2711l321-277M1654 1767l-1 372l-6 487l-1 58l-7 61M1596 2145l-54 18l-90-16l-12-7l-16-34l-33-32M1682 2895l40 56M1156 2626l-5-32l-7-243l16-117l6-225l10-17M1663 2823l20 15l21 9l23 6l22 3l33-2M1588 2656l47 1M1185 1966l-6 140l-3 6l-8 116l-16 139l6 213l6 41l4 9l13 16l18 15l4 7l23 76l6 14l5 3l8 0l23-14l46-36l63-29l67-22l21-3l123-1M1466 2666l-70 16l-63 25l-17 8l-47 39l-20 12l-15 1l-8-4l-4-9l-7-18l-14-60l-5-12l-34-29l-6-9M1692 2803l-29 20l-24 12l-12 3M1630 2822l34-10l22-17l12-3l71-76l-17-20l-2-6l8 2l16 19M1596 2145l13-6l32-1l24 3l17 5M1733 2984l-33-47M1591 2767l91 128M1604 2663l-44-1l-94 4M1635 2663l-31 0M1696 2914l105-73l20-15l10-10l32-42l71-77l74-54M1176 2112l-3-6l3-114l-2-24l3-5l2-10l1-8l-2-4l24-77l35-70l2-12l-2-9l-7-9l-50-28l-4-11l-9-59l1-17l5-11l24-14l19-33l-20-8l-3-4l-3-27l2-11l0-69l9-30l5-12l8-7l27-14l37-50l48-56l9-7l53-28l8-8l15-15l19-30l3-8l0-15l-13-68l-3-34l-16-91l-6-11l-33-7l-13-10l-4-14l-1-22l-3-20l-6-5l-11-4l-66-94l-19-17M1174 1968l4-27M1174 1968l-2-6l2-18l4-3M1187 1943l-3 19l1 4M1187 1943l1 3l-3 20M997 2652l-74-133M790 1292l-233-24l-77-14M504 1123l104 16l3-15l9-13l13-8l16-2l15 4l12 10l7 13l2 16l123 14l55 38l107 65l21 25l12 36l0 17l-6 21l-11 20l-10 27l-21 38l-20 15l-38 19l-49 14l-50 1M120 1707l172 11l234 6M457 1489l141 23l64 3l122-14l14 0M596 1887l118-13l76-11M556 1889l2-77M233 1432l8-1l49 7l96 37l62 14M586 1888l-30 1M233 1432l-92-6M798 1509l-14 0l-98 13l-57 2l-26-2l-97-18l-83-12l-38-10l-96-40l-51-6l-5-4M556 1883l34-15M970 1261l-27 11l-91 19l-62 1M685 1144l-7 18l-16 13l-20 3l-18-7l-12-14l-4-18M-133 1023l56 75l42 62l40 87l20 18l71 12l23 10M404 1070l86 51M354 1039l49 26l1 5l-5 0l-46-26l-201-94l-246-90l-133-55M308 1016l46 23M152 946l156 70M1083 329l-7 55l-14 48l-6 36l-15 43l-30 67l-25 72l2 144l-6 110l0 43l-14 143l-25 182M1729 1528l-19-1l-16-3l-34-16M1670 1096l3-235M1654 1767l6-259l8-195l2-217M1729 1665l85-1l34 3l42 21M1176 1725l16 5l50 30l6 11l3 13l-3 13l-36 67l-25 79M1729 1665l1 156M1729 1528l0 137M-244 796l65 24l125 51l206 75M1090 264l-6-4l-241-35M842 494l-14-3l-64-1l-60-7l-171-11l-75-2l-355-27l-40-6M805 795l19-1l133 12l30 0l25-7l34-15l32-6l95 14l3 2l56-2M507 774l-280-17l-83-15l-75-9l-67-27l-24-21l40-85l46-168l17-50l25-58l52-113l10-14l135-242l23-48l3-27M507 774l109 10l189 11M-226 801l2-21l7-22l4-4l9-3l145-24l17-14l20-28M1090 264l-7 4l-241-34M848 82l194 41l25 1l12-3l57-19l11 0l9 5l1 13l-20 140l-7 6l-9 1l-31-3l-7 65M1031 797l-33 13l-28 2l-156-12l-9-5M1395-628l-13 40l-8 60l2 27l15 60l18 41l10 15l119 144l20 28l17 29l25 73l29 76l18 71l12 57l14 93l12 50l17 41l10 17l212 17l23-3l106-25l59-17l83-9l141-60M1468-130l16 76l-6 116l78 3l-11 226M1255 275l10-9l83-13l24-1l96 17l83 11l119 12l42 2M1674 841l10-536l-46-6l-87-7l-84-10l-101-17l-20 0l-83 12l-8-2M1234 789l9-92l48-238l11-87l6-8l2-105M1596 62l-26 3l17-14l7-2M2164 1467l-204-419l-30-56l-21-29l-44-29l-119-49l-59-39M1282 540l-33 158l-11 90M2339 204l-93 45l-52 21l-52 2l-33 6l-59 20l-102 25l-53 0l-211-18M1308 364l1 9l-7 58l-20 109M1657 740l3 16l-1 46l7 22l17 15l47 26l139 62l45 30l23 31l30 57l203 421M1176 794l-4 2l-96-12l-12 0l-33 13"/><path class="r3" d="M1497 2941l-43 25M1616 2469l-1-38l22-1479l6-192l6-262l6-164l-1-37l-3-20l-67-342M1627 2430l-1 260l-3 31l-9 39l-22 60l-25 48l-24 32l-20 22l-26 19M1629 2342l-2 88M1634 1933l-5 409M1446 2949l43-18l26-19l19-21l23-29l12-20l13-25l18-45l9-35l6-46l1-222M1943 2711l-67 74l-33 42l-6 6l-26 22l-103 68l-38 7l-52 6l-114 29M1348 2981l53-26l18-7l20-4l57 3l41-1l57-18l110-15l100-67l26-21l37-47l71-76M1665 334l-6 169l-2 237l-9 386l-14 807M1664 839l-5 263l-12 56M1635 1158l-10-56l5-182l-1-112l8-180l3-302l-4-38l-24-133l-29-170l-4-40l2-27M1742 874l-113-23M1820 890l-78-16M1589-84l11 12l22 75l45 255l4 46l-7 535l166 29l192 38l31 4l32 0l34-3l43-11M1620 62l40 214l3 24l2 34M1593-71l27 133M1630 835l34 4M2165 910l-65 22l-51 2l-28-3l-183-32l-18-9M2045 917l-333-64l-25-7l-16-11l-23-22l-10-21l-2-26l4-105l4-307l-2-48l-22-123l-31-144l-8-95l-17-64l-22-52l-13-21M750 2281L741 2268L734 2252L719 2220L695 2161L694 2160L694 2158L685 2137L671 2103L669 2097L661 2077L652 2053L645 2033L616 1956L586 1888L580 1873L558 1812L526 1724L483 1610L473 1582L469 1572L464 1556L455 1524L449 1496L448 1489L446 1452L446 1451L446 1445L446 1439L447 1416L448 1411L457 1366L458 1363L460 1352L472 1294L475 1284L480 1254L489 1210L496 1123L498 1004L502 888L507 774L515 626L522 504L524 471L529 373L532 329L532 319L532 273L533 165L535 103L535 85L535 76L536 60L536 24L541 -68L542 -90M550 -89L549 -74L549 -67L548 -28L546 16L546 25L545 60L544 84L543 104L542 139L540 167L540 198L538 331L533 472L528 574L527 588L527 590L525 627L518 775L516 818L515 838L512 891L508 1004L504 1123L504 1140L503 1159L499 1211L489 1256L482 1287L467 1365L456 1418L455 1445L455 1451L457 1482L457 1489L458 1497L464 1522L474 1553L478 1569L482 1577L483 1580L536 1722L558 1780L590 1868L596 1887L672 2064L710 2166L738 2243L743 2254L747 2264L752 2273M874 3100L875 3062L874 3037L874 3031L872 3010L872 3003L862 2950L847 2863L845 2851L840 2819L838 2810L838 2805L836 2795L831 2769L824 2733L815 2696L806 2676L801 2668L785 2643L783 2640L773 2624L753 2591L746 2573L736 2541L735 2528L733 2510L732 2498L732 2491L734 2463L738 2415L741 2372L744 2341L745 2329L746 2320L748 2301L748 2295L749 2288L750 2281L752 2273L757 2262L759 2254L762 2244L765 2236L771 2217L775 2201L777 2181L778 2170L780 2087L782 2038L783 1994L786 1924L783 1864L783 1813L783 1779L783 1776L782 1733L782 1697L783 1677L785 1608L784 1509L784 1501L782 1488L790 1292L795 1155L799 1105L800 1094L802 1067L803 1043L808 928L811 860L812 847L814 800L814 793L817 744L817 737L819 696L819 691L822 642L827 528L827 518L828 491L830 449L831 432L833 411L834 394L837 342L838 314L841 282L842 234L843 225L843 217L846 151L848 87L848 82L849 48L850 16L850 -7L851 -37L852 -52M860 -55L859 -39L859 -14L858 14L858 20L858 40L858 44L858 85L856 107L853 136L852 150L852 157L852 177L851 218L851 226L850 235L847 282L844 341L848 416L842 494L840 517L830 641L827 692L826 715L824 744L824 794L824 800L821 852L820 860L815 929L812 1036L812 1044L812 1047L811 1067L808 1158L806 1293L799 1430L799 1432L799 1460L798 1494L798 1501L798 1509L796 1608L796 1630L795 1677L795 1697L794 1750L794 1813L791 1852L790 1863L791 1888L792 1927L791 1951L790 1992L789 2036L788 2088L782 2170L780 2181L779 2200L766 2254L765 2260L763 2267L761 2274L758 2281L757 2288L756 2295L755 2316L744 2456L742 2480L742 2491L742 2504L746 2538L754 2568L768 2596L783 2618L813 2668L815 2672L822 2683L826 2696L839 2746L846 2784L847 2794L849 2804L856 2849L858 2861L868 2918L873 2948L877 2977L878 2982L880 2992L881 2994L882 3000L883 3015L884 3032L884 3046L884 3067L885 3094L885 3121"/><path class="rl" d="M1237 -255L1202 27L1199 76L1070 1095L1066 1251L1042 1462L1026 1561L1004 1755L995 1806L959 1955L951 2046L955 2154L966 2284L1013 2504L1143 2906L1215 3080"/><path class="rl2" d="M1237 -255L1202 27L1199 76L1070 1095L1066 1251L1042 1462L1026 1561L1004 1755L995 1806L959 1955L951 2046L955 2154L966 2284L1013 2504L1143 2906L1215 3080"/><path class="metro" d="M144-3667l-11 63l-7 394l1 60l4 20l17 18l23 7l71 0l159 2l75 6l38 10l55 23l34 19l33 22l30 25l28 29l35 48l19 31l35 77l15 57l6 39l0 27l-6 64l-30 214l-10 94l0 471l8 23l18 19l182 88l12 14l12 27l5 480l0 131l-3 91l-22 59l-46 101l-22 59l-7 50l-7 96l-32 664l2 92l-12 214l-49 1097l3 558l-17 184l-22 96l-17 129l-4 70l12 61l24 51l30 42l3 11l7 12l19 71l19 107l27 129l6 60l-1 76l7 17l13 5l74 6l30-4l39-16l334-150l39-8l68-7l57-11l82-19l111-11l34-15l53-39l123-145l71-74l32-43l20-21l348-328l46-29l57-27l185-41l25-11l18-24l52-169l31-63l46-50l236-158l671-443l67-48l15-23l10-26l5-31l-1-23l-19-89l0-26l10-45l5-20l20-51l37-35l89-47l125-61l96-36l21-2l28 2l34 7l22 11l146 99l147 73l75 47l27 13l24 10l32 4l57 4l57 12l46 28l29 23l104 103l76 107l203 262l9 21l10 30l-8 30l-85 99l-21 35l-46 93l-39 50l-60 57l-141 122l-19 14l-10 11l-2 9l2 11l14 20l51 61l67 100l56 77l37 61l199 282l32 56l35 50l19 17l23 11l21 3l188-6M1672 2929l-52 5l-118 28l-70 9l-51 10l-366 163l-27 5l-72-2l-28-12l-10-19l0-77l-7-59l-23-128l-6-51l-12-57l-12-51l-12-31l-34-53l-24-52l-12-61l4-71l18-131l21-94l16-184l-3-558l23-617l24-423M5707 2798l-188 5l-23-3l-24-11l-20-18l-34-51l-33-56l-115-163l-208-308l-35-49l-51-60l-15-21l-3-13l3-12l11-12l19-13l141-122l59-57l39-50l46-92l21-35l85-99l7-28l-9-29l-9-20l-203-262l-75-107l-104-101l-29-23l-44-27l-57-12l-56-4l-33-5l-25-10l-27-13l-76-47l-146-73l-146-98l-21-12l-33-8l-27-2l-22 3l-94 35l-125 61l-89 48l-17 14l-18 22l-21 52l-13 59l0 25l20 90l0 24l-6 31l-11 27l-15 23l-66 48l-672 445l-236 158l-46 49l-30 62l-11 48l-36 125l-23 21l-27 13l-186 39l-58 30l-42 27l-349 327l-20 21l-32 44l-70 73l-123 145l-37 29l-37 20l-25 8l-60 6M839 416l15-269l-3-92l32-664l8-96l7-51l22-59l46-102l22-58l3-90l-1-133l-5-477l-11-25l-11-14l-182-87l-19-21l-9-24l0-472l11-95l30-214l6-63l-1-26l-6-38l-15-56l-42-91l-33-49l-26-29l-44-39l-32-23l-34-19l-54-24l-38-9l-75-5l-158-3l-72 1l-25-8l-18-20l-5-22l0-60l6-395l12-63"/><path class="way" id="w-link" d="M750 2281L741 2268L734 2252L719 2220L695 2161L694 2160L694 2158L685 2137L671 2103L669 2097L661 2077L652 2053L645 2033L616 1956L586 1888L580 1873L558 1812L526 1724L483 1610L473 1582L469 1572L464 1556L455 1524L449 1496L448 1489L446 1452L446 1451L446 1445L446 1439L447 1416L448 1411L457 1366L458 1363L460 1352L472 1294L475 1284L480 1254L489 1210L496 1123L498 1004L502 888L507 774L515 626L522 504L524 471L529 373L532 329L532 319L532 273L533 165L535 103L535 85L535 76L536 60L536 24L541 -68L542 -90M550 -89L549 -74L549 -67L548 -28L546 16L546 25L545 60L544 84L543 104L542 139L540 167L540 198L538 331L533 472L528 574L527 588L527 590L525 627L518 775L516 818L515 838L512 891L508 1004L504 1123L504 1140L503 1159L499 1211L489 1256L482 1287L467 1365L456 1418L455 1445L455 1451L457 1482L457 1489L458 1497L464 1522L474 1553L478 1569L482 1577L483 1580L536 1722L558 1780L590 1868L596 1887L672 2064L710 2166L738 2243L743 2254L747 2264L752 2273"/><path class="way" id="w-sv" d="M874 3100L875 3062L874 3037L874 3031L872 3010L872 3003L862 2950L847 2863L845 2851L840 2819L838 2810L838 2805L836 2795L831 2769L824 2733L815 2696L806 2676L801 2668L785 2643L783 2640L773 2624L753 2591L746 2573L736 2541L735 2528L733 2510L732 2498L732 2491L734 2463L738 2415L741 2372L744 2341L745 2329L746 2320L748 2301L748 2295L749 2288L750 2281L752 2273L757 2262L759 2254L762 2244L765 2236L771 2217L775 2201L777 2181L778 2170L780 2087L782 2038L783 1994L786 1924L783 1864L783 1813L783 1779L783 1776L782 1733L782 1697L783 1677L785 1608L784 1509L784 1501L782 1488L790 1292L795 1155L799 1105L800 1094L802 1067L803 1043L808 928L811 860L812 847L814 800L814 793L817 744L817 737L819 696L819 691L822 642L827 528L827 518L828 491L830 449L831 432L833 411L834 394L837 342L838 314L841 282L842 234L843 225L843 217L846 151L848 87L848 82L849 48L850 16L850 -7L851 -37L852 -52M860 -55L859 -39L859 -14L858 14L858 20L858 40L858 44L858 85L856 107L853 136L852 150L852 157L852 177L851 218L851 226L850 235L847 282L844 341L848 416L842 494L840 517L830 641L827 692L826 715L824 744L824 794L824 800L821 852L820 860L815 929L812 1036L812 1044L812 1047L811 1067L808 1158L806 1293L799 1430L799 1432L799 1460L798 1494L798 1501L798 1509L796 1608L796 1630L795 1677L795 1697L794 1750L794 1813L791 1852L790 1863L791 1888L792 1927L791 1951L790 1992L789 2036L788 2088L782 2170L780 2181L779 2200L766 2254L765 2260L763 2267L761 2274L758 2281L757 2288L756 2295L755 2316L744 2456L742 2480L742 2491L742 2504L746 2538L754 2568L768 2596L783 2618L813 2668L815 2672L822 2683L826 2696L839 2746L846 2784L847 2794L849 2804L856 2849L858 2861L868 2918L873 2948L877 2977L878 2982L880 2992L881 2994L882 3000L883 3015L884 3032L884 3046L884 3067L885 3094L885 3121"/><path class="lead" id="lead"/></svg></div></div></div>
+<div class="near" id="near"></div>
+<div class="act"><button type="button" class="btn" data-ask="Book a site visit" data-src="location">Book visit</button><p>Site address: Road No. 3, Near Khar Station, Khar West, Mumbai, Maharashtra - 400052</p><p>Map for representation purposes only. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p></div>
+</div></section>
+
+<section class="sun" id="layouts"><div class="wrap lay">
+<div class="model" id="model"><img class="on" src="img/L0.webp" width="1300" height="1000" loading="lazy" alt="A compact office with a desk, shelves and a sofa"><img src="img/L1.webp" width="1300" height="1000" loading="lazy" alt="An open studio with one shared worktable, a pin-up wall, a coffee bar and a lounge corner"><img src="img/L2.webp" width="1300" height="1000" loading="lazy" alt="A full office with sixteen workstations, two cabins, a boardroom, a reception and a waiting area"></div>
+<div class="t"><h2>Every business needs its own kind of space.</h2><p>Offices start from 280 sq. ft. See how the space could work for you.</p>
+<div class="pick" id="pick" role="group" aria-label="Choose an arrangement"><button type="button" aria-pressed="true">Solo</button><button type="button" aria-pressed="false">Studio</button><button type="button" aria-pressed="false">Team</button></div>
+<p id="plan" aria-live="polite">One private cabin with a lounge corner.</p>
+<button type="button" class="btn dk" data-ask="Get layouts and prices" data-src="layouts">Get layouts</button>
+<p class="note">Artist’s impressions of possible interiors, not actual floor plans.</p></div>
+</div></section>
+
+<section id="developer" class="dev"><div class="wrap">
+<div><h2>Over three decades of making space for more.</h2>
+<p>With 32+ years of experience in residential and commercial development, Gurukrupa Developers continues to create spaces that become part of the city’s evolving story.</p><p>Gurukrupa Square is another address in that journey.</p></div>
+<img class="logo" src="img/group.svg" width="440" height="166" loading="lazy" alt="Gurukrupa Developers. Constructing Smiles.">
+</div></section>
+</main>
+<footer><div class="foot">
+<div class="logos"><img src="img/logo.svg" width="186" height="58" loading="lazy" alt="Gurukrupa Square"><a href="https://www.gurukrupagroup.com" target="_blank" rel="noopener"><img src="img/group-tight.svg" width="216" height="73" loading="lazy" alt="Gurukrupa. Constructing Smiles."></a><div>Strategic partner<img src="img/bluekey.png" width="186" height="57" loading="lazy" alt="BluKey Real Estate Advisors LLP"></div></div>
+<div class="rera"><img src="img/rera-qr.png" width="115" height="115" loading="lazy" alt="MahaRERA QR code for Gurukrupa Square"><div><p>Gurukrupa Square<br>MahaRERA Registration Number : <b>PC1180002603042</b></p><p>Visit - <a href="https://maharerait.maharashtra.gov.in/" target="_blank" rel="noopener">maharerait.<wbr>maharashtra.gov.in</a></p></div></div>
+<p class="legal">Disclaimer: The plans, specifications, images and other details herein are only indicative and the developers reserve their rights to change any or all of these in the interest of development. Please note that the content in this printed material does not form any kind of offer or contract between the Promoter/Developer and the recipient. Any purchase/lessee of this development shall be governed by the terms and conditions of the agreement.</p>
+<div class="end"><p>© 2027 All Rights Reserved by Gurukrupa Group. T&amp;C apply.</p><p class="two"><span>Visit <a href="https://www.gurukrupagroup.com/" target="_blank" rel="noopener">gurukrupagroup.com</a></span><span>Powered by <a href="https://insomniacs.in/" target="_blank" rel="noopener">insomniacs</a></span></p></div>
+<nav class="social" aria-label="Gurukrupa Group on social media"><a href="https://www.instagram.com/gurukrupa_group/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/groupgurukrupa" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/gurukrupa-group" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/channel/UCE7WeqAgGbuMhuwDi74ptvQ" target="_blank" rel="noopener">YouTube</a></nav>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="ask">
+<div class="elev" id="elev" aria-hidden="true"><div class="pan"><picture><source media="(max-width:760px)" srcset="img/hero-800.webp"><img src="img/hero-1400.webp" width="1400" height="1400" loading="lazy" alt=""></picture><svg id="elevation" viewBox="0 262.5 1050 1050" preserveAspectRatio="xMidYMid slice"></svg></div></div>
+<div class="side">
+<button type="button" class="x" id="close" aria-label="Close"><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2.5"><path d="m4 4 14 14M18 4 4 18"/></svg></button>
+<form id="lead-form" novalidate>
+<h2 id="ask">Enquire about Gurukrupa Square</h2>
+<label for="name">Name<input id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="err"></label>
+<label for="mobile">Mobile number<input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="err"></label>
+<label for="email">Email (optional)<input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="err"></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn dk" id="send">Send enquiry</button>
+<p class="fine">By sending this, you agree to be contacted by Gurukrupa Developers about this project by call, SMS, WhatsApp or email.</p>
+</form>
+<div class="done" id="done" hidden tabindex="-1"><h2>Thank you.</h2><p id="msg"></p><button type="button" class="btn dk" id="back">Go back</button></div>
+</div>
+</dialog>
+
+<script>
+{
+// ---- SET THIS BEFORE GOING LIVE -------------------------------------------
+// URL that receives each enquiry (POST, form fields). Empty = nothing is sent.
+const LEADS_URL = '';
+// ---------------------------------------------------------------------------
+const $ = id => document.getElementById(id), all = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen = (el, f, o) => { const io = new IntersectionObserver(es => f(es[es.length - 1].isIntersecting), o); io.observe(el); };
+
+// Banners: swipe, tap the bars, or let them turn on their own until touched
+const show = $('show'), rail = $('rail'), bans = all('.ban'), dots = [...$('dots').children]; let cur = 0, auto = !calm, inView = true, clock;
+const mark = i => { cur = i; dots.forEach((d, j) => d.setAttribute('aria-current', j === i)); bans.forEach((b, j) => b.classList.toggle('now', j === i)); };
+const slideTo = i => rail.scrollTo({left: i * rail.clientWidth, behavior: calm ? 'auto' : 'smooth'});
+const wind = () => { clearTimeout(clock); show.classList.toggle('play', auto && inView); if (auto && inView) clock = setTimeout(() => slideTo((cur + 1) % 3), 6500); };
+const hold = () => { auto = false; wind(); };
+rail.addEventListener('scroll', () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); if (i !== cur) { mark(i); wind(); } }, {passive: true});
+['pointerdown', 'touchstart', 'wheel'].forEach(e => show.addEventListener(e, v => { if (e !== 'wheel' || Math.abs(v.deltaX) > Math.abs(v.deltaY)) hold(); }, {passive: true}));
+show.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold(); });
+rail.onkeydown = e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d && e.target === rail) { e.preventDefault(); slideTo(Math.max(0, Math.min(2, cur + d))); } };
+dots.forEach((d, i) => d.onclick = () => slideTo(i));
+seen(show, v => { inView = v; wind(); }, {threshold: .4});
+addEventListener('resize', () => rail.scrollTo({left: cur * rail.clientWidth, behavior: 'instant'}));
+
+// Mouse wheels move in steps; glide between them. Trackpads and touch already scroll smoothly and are left alone.
+if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  let goal = 0, pos = 0, last = 0, live = false;
+  const glide = n => {
+    if (!live) return;
+    const dt = Math.min(50, n - last); last = n;
+    pos += (goal - pos) * (1 - Math.exp(-dt / 110));
+    if (Math.abs(goal - pos) < .6) { pos = goal; live = false; }
+    scrollTo({top: pos, behavior: 'instant'});
+    if (live) requestAnimationFrame(glide);
+  };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.shiftKey || $('dlg').open || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const stepped = e.deltaMode === 1 || (Math.abs(e.deltaY) >= 80 && Math.abs(e.wheelDeltaY || 0) % 120 === 0);
+    if (!stepped) { live = false; return; }
+    e.preventDefault();
+    if (!live) { pos = goal = scrollY; last = performance.now(); live = true; requestAnimationFrame(glide); }
+    goal = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, goal + e.deltaY * (e.deltaMode === 1 ? 36 : 1)));
+  }, {passive: false});
+  ['pointerdown', 'keydown', 'touchstart'].forEach(k => addEventListener(k, () => { live = false; }, {passive: true}));
+}
+
+// Content settles in as it arrives
+if (!calm) {
+  const soft = all('.over > *, .build .top, .reel, .loc .hd, .near > div, .lay > *, .dev .wrap > *');
+  soft.forEach(e => e.classList.add('soft'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8%'});
+  soft.forEach(e => io.observe(e));
+}
+
+// Highlights: the lift arrives and each floor's doors part
+const floors = all('.fl');
+const openIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) floors.slice(0, floors.indexOf(e.target) + 1).forEach(f => f.classList.add('on')); }), {rootMargin: '0px 0px -42%'});
+const lift = $('lift'), level = () => { const r = lift.getBoundingClientRect(), y = r.top + r.height / 2, f = floors.find(q => q.getBoundingClientRect().bottom >= y) || floors[5]; if (lift.textContent !== f.dataset.n) lift.textContent = f.dataset.n; };
+let riding = false, lw = 0; seen(document.querySelector('.tower'), v => { riding = v; if (v) level(); });
+addEventListener('scroll', () => { if (riding && !lw) lw = requestAnimationFrame(() => { lw = 0; level(); }); }, {passive: true});
+floors.forEach(f => { openIO.observe(f); });
+
+// Gallery: each hour opens as a square inside the one before
+const day = $('day'), im = all('.frame .im'), ed = all('.frame .edge'), ti = all('.times li'), frame = document.querySelector('.frame');
+let near = true, wait = false, now = -1, seenAt = 0;
+const clamp = v => Math.max(0, Math.min(1, v));
+const paint = stamp => {
+  wait = false;
+  const r = day.getBoundingClientRect(), aim = clamp((60 - r.top) / (r.height - innerHeight)), dt = Math.min(50, (stamp || 0) - seenAt); seenAt = stamp || 0;
+  now = now < 0 || calm ? aim : now + (aim - now) * (1 - Math.exp(-Math.max(dt, 8) / 90)); if (Math.abs(aim - now) < .0008) now = aim;
+  const t = now, w = frame.clientWidth, h = frame.clientHeight, m = Math.max(w, h) / 2;
+  im.forEach((el, i) => {
+    const p = clamp((t - (.1 + i * .45)) / .35), s = p * p * (3 - 2 * p) * (m + 8);
+    const box = q => `inset(${Math.max(0, h/2-q)}px ${Math.max(0, w/2-q)}px)`;
+    el.style.clipPath = box(Math.max(0, s - 6)); ed[i].style.clipPath = box(s);
+  });
+  [clamp(t / .1), clamp((t - .1) / .35), clamp((t - .55) / .35)].forEach((p, i) => ti[i].style.setProperty('--p', p));
+  if (now !== aim) tick();
+};
+function tick() { if (near && !wait) { wait = true; requestAnimationFrame(paint); } }
+seen(day, v => { near = v; if (v) all('.frame img').forEach(i => { i.loading = 'eager'; i.decode?.().catch(() => {}); }); tick(); }, {rootMargin: '900px'});
+addEventListener('scroll', tick, {passive: true}); addEventListener('resize', tick); paint();
+const reel = $('reel'), slide = d => reel.scrollBy({left: d * (reel.firstElementChild.offsetWidth + 16), behavior: calm ? 'auto' : 'smooth'});
+$('prev').onclick = () => slide(-1); $('next').onclick = () => slide(1);
+reel.onkeydown = e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d) { e.preventDefault(); slide(d); } };
+
+// Map. Positions are pixels on the 1800 x 2904 map image. "soon" marks upcoming places.
+const HOME = [1024, 1106];
+const ICONS = {'train': '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3v8M8 21l2-4M16 21l-2-4M8.5 14h.01M15.5 14h.01"/>', 'road': '<path d="M7 3 4 21M17 3l3 18M12 4v3M12 10.5v3M12 17v3"/>', 'metro': '<path d="M4 17V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v8zM4 12h16M8 14.5h.01M16 14.5h.01M2 21h20"/>', 'tunnel': '<path d="M3 21V12a9 9 0 0 1 18 0v9M7 21v-8a5 5 0 0 1 10 0v8M12 14v2M12 19v2"/>', 'pin': '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 'fork': '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1.5-4 5-4 9h4"/>', 'mic': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>', 'beer': '<path d="M5 8h11v13H5zM16 11h2.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H16M8.5 12v5M12.5 12v5M5 8a3 3 0 0 1 3-4 4 4 0 0 1 6 0 2.5 2.5 0 0 1 2 4"/>', 'cup': '<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12.5 3v3"/>', 'sport': '<circle cx="12" cy="12" r="9"/><path d="M5.5 5.8a9 9 0 0 1 0 12.4M18.5 5.8a9 9 0 0 0 0 12.4"/>', 'bank': '<path d="M3 9.5 12 4l9 5.5zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/>', 'health': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7.5v9M7.5 12h9"/>'};
+const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const GROUPS = [
+['Connectivity', 'train', [
+  {id: 'khar', ic: 'train', n: 'Khar Railway Station', p: [1062, 1385]},
+  {id: 'sv', ic: 'road', n: 'S.V. Road', p: [796, 1180], way: 'w-sv', fit: 620},
+  {id: 'link', ic: 'road', n: 'Linking Road', p: [499, 1180], way: 'w-link', fit: 760},
+  {id: 'metro', ic: 'metro', n: 'Upcoming Linking Road Metro Station', p: [793, 1779], soon: 1},
+  {id: 'subway', ic: 'tunnel', n: 'Khar Subway', p: [1134, 786]},
+  {id: 'bandra', ic: 'pin', n: 'Bandra', p: [800, 2230]},
+  {id: 'santacruz', ic: 'pin', n: 'Santacruz', p: [1193, 188]}]],
+['Around the corner', 'cup', [
+  {id: 'social', ic: 'fork', n: 'Khar Social', p: [858, 1458]},
+  {id: 'habitat', ic: 'mic', n: 'The Habitat', p: [1013, 1236]},
+  {id: 'monkeys', ic: 'fork', n: '3 Wise Monkeys', p: [1034, 1145]},
+  {id: 'doolally', ic: 'beer', n: 'Doolally', p: [992, 1214]},
+  {id: 'tokai', ic: 'cup', n: 'Blue Tokai', p: [957, 1138]},
+  {id: 'gymkhana', ic: 'sport', n: 'Khar Gymkhana', p: [281, 1197]}]],
+['Also within reach', 'bank', [
+  {id: 'axis', ic: 'bank', n: 'Axis Bank', p: [951, 1202]},
+  {id: 'central', ic: 'bank', n: 'Central Bank of India', p: [1006, 1186]},
+  {id: 'hinduja', ic: 'health', n: 'P.D. Hinduja Hospital', p: [585, 1429]}]]];
+const PLACES = GROUPS.flatMap(g => g[2]), ROADS = [['S.V. Road', 758, 1350], ['Linking Road', 412, 1400], ['3rd Road', 962, 1420], ['Western Railway', 1078, 1290], ['Western Express Highway', 1575, 1200]];
+$('near').innerHTML = GROUPS.map(([t, i, l]) => `<div><h3>${icon(i)}${t}</h3><ul>${l.map(o => `<li><button type="button" data-id="${o.id}" aria-pressed="false">${icon(o.ic)}${o.n}</button></li>`).join('')}</ul></div>`).join('');
+const map = $('map'), world = $('world'), pins = [];
+const put = (cls, html, p) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; map.append(d); pins.push({d, p}); return d; };
+ROADS.forEach(r => put('rn', `<span>${r[0]}</span>`, [r[1], r[2]]));
+PLACES.forEach(o => o.el = put('pin' + (o.soon ? ' soon' : ''), `<i></i><span>${o.n}</span>`, o.p));
+const home = put('pin home', '<i></i><span><img src="img/logo.svg" width="86" height="27" alt=""></span>', HOME);
+let picked = null, V = {};
+const view = () => {
+  const w = map.clientWidth, h = map.clientHeight; let k, x, y;
+  if (!picked) { k = Math.max(.6, Math.min(1.05, w / 620)); x = w < 360 ? 1080 : 985; y = 1265; }
+  else {
+    const [a, b] = picked.p, dx = Math.abs(a - HOME[0]), dy = Math.abs(b - HOME[1]);
+    k = Math.max(w / 1800, Math.min((w - 190) / Math.max(dx, picked.fit || 1), (h - 150) / Math.max(dy, 1), w < 600 ? 1.35 : 1.7));
+    x = (a + HOME[0]) / 2; y = (b + HOME[1]) / 2 + (b >= HOME[1] ? 14 : -14) / k;
+  }
+  const tx = Math.min(0, Math.max(w - 1800 * k, w / 2 - x * k)), ty = Math.min(0, Math.max(h - 2904 * k, h / 2 - y * k));
+  V = {k, tx, ty}; world.style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
+  pins.forEach(q => { q.d.style.transform = `translate(${q.p[0] * k + tx}px,${q.p[1] * k + ty}px)`; if (q.d.classList.contains('rn')) q.d.style.opacity = k < .5 ? 0 : 1; });
+  // keep labels inside the frame
+  home.classList.toggle('flip', HOME[0] * k + tx > w - 150);
+  if (picked) { const s = picked.el.lastElementChild, px = picked.p[0] * k + tx, half = s.offsetWidth / 2 + 8, c = Math.max(half, Math.min(w - half, px)) - px; s.style.left = c + 'px'; const low = picked.p[1] >= HOME[1] || picked.p[1] * k + ty < 64; s.style.bottom = low ? 'auto' : '20px'; s.style.top = low ? '20px' : 'auto'; }
+};
+const choose = o => {
+  picked = o === picked ? null : o; map.classList.add('go');
+  all('#near button').forEach(b => b.setAttribute('aria-pressed', !!picked && b.dataset.id === picked.id));
+  PLACES.forEach(q => { q.el.classList.toggle('on', q === picked); if (q.way) $(q.way).classList.toggle('on', q === picked); });
+  const [a, b] = HOME; $('lead').setAttribute('d', picked && !picked.way ? `M${a} ${b}Q${(a + picked.p[0]) / 2 + (picked.p[1] - b) * .16} ${(b + picked.p[1]) / 2 - (picked.p[0] - a) * .16} ${picked.p[0]} ${picked.p[1]}` : '');
+  view();
+};
+$('near').onclick = e => { const b = e.target.closest('button'); if (b) choose(PLACES.find(o => o.id === b.dataset.id)); };
+map.onclick = e => {
+  const r = map.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const best = PLACES.map(o => [Math.hypot(o.p[0] * V.k + V.tx - x, o.p[1] * V.k + V.ty - y), o]).sort((a, b) => a[0] - b[0])[0];
+  if (best[0] < 34) { if (best[1] !== picked) choose(best[1]); } else if (picked) choose(picked);
+};
+view(); addEventListener('resize', () => { map.classList.remove('go'); view(); });
+
+// Layouts
+const views = [...$('model').children], picks = [...$('pick').children];
+const PLANS = ['One private cabin with a lounge corner.', 'One shared worktable, a pin-up wall and a coffee bar.', 'Rows of workstations, two cabins, a boardroom and a reception.'];
+picks.forEach((b, i) => b.onclick = () => { $('plan').textContent = PLANS[i]; picks.forEach((q, j) => q.setAttribute('aria-pressed', i === j)); views.forEach((q, j) => q.classList.toggle('on', i === j)); });
+
+// Enquiry
+const dlg = $('dlg'), form = $('lead-form'), elev = $('elev'); let from = '';
+// The elevation in the pop-up: outlined in gold, then lit floor by floor
+const X = [[314,316,320,424,326,533,330,650,362,760,385,880],[447,311,447,440,447,570,447,703,447,828,447,950],[565,306,565,452,565,608,565,757,565,897,565,1042],[798,306,793,445,788,590,782,728,777,857,771,988]];
+const at = (c, k) => { const i = Math.min(4, k >> 1), f = k / 2 - i, p = X[c]; return [0, 1].map(a => p[i*2+a] + (p[i*2+2+a] - p[i*2+a]) * f); };
+let draw = '<polygon class="f" style="--i:0" points="565,1042 771,988 800,1112 610,1176 572,1140"/>';
+for (let k = 9; k >= 0; k--) draw += `<polygon class="f" style="--i:${10-k}" points="${[0,1,2,3].map(c => at(c,k)).concat([3,2,1,0].map(c => at(c,k+1))).join(' ')}"/>`;
+[[2,1],[3,2],[4,5],[6,7],[0,4]].forEach(([k, i]) => { const c = i % 3; draw += `<polygon class="f w" style="--i:${10-k}" points="${[at(c,k),at(c+1,k),at(c+1,k+1),at(c,k+1)].join(' ')}"/>`; });
+[0,1,2,3].forEach(c => draw += `<polyline class="l" pathLength="1" style="--i:${c}" points="${[10,8,6,4,2,0].map(k => at(c,k)).join(' ')}"/>`);
+for (let k = 10; k >= 0; k -= 2) draw += `<polyline class="l" pathLength="1" style="--i:${14-k}" points="${[0,1,2,3].map(c => at(c,k)).join(' ')}"/>`;
+draw += '<polyline class="l" pathLength="1" style="--i:3" points="565,1042 572,1140 610,1176 800,1112 771,988"/>';
+$('elevation').innerHTML = draw;
+addEventListener('load', () => setTimeout(() => { new Image().src = innerWidth > 760 ? 'img/hero-1400.webp' : 'img/hero-800.webp'; }, 2500));
+all('[data-ask]').forEach(b => b.onclick = () => {
+  hold(); from = b.dataset.src; $('ask').textContent = b.dataset.ask; form.hidden = false; $('done').hidden = true; $('err').textContent = ''; elev.classList.remove('go'); void elev.offsetWidth; elev.classList.add('go');
+  dlg.showModal();
+});
+const shut = () => dlg.close();
+dlg.addEventListener('close', () => { if (!dlg.open) elev.classList.remove('go'); });
+$('close').onclick = $('back').onclick = shut;
+dlg.onclick = e => { if (e.target === dlg) shut(); };
+const bad = (id, m) => { $('err').textContent = m; $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); };
+form.onsubmit = async e => {
+  e.preventDefault();
+  ['name','mobile','email'].forEach(i => $(i).removeAttribute('aria-invalid')); $('err').textContent = '';
+  const who = $('name').value.trim(), raw = $('mobile').value.trim(), num = raw.replace(/\D/g, ''), mail = $('email').value.trim();
+  if (who.length < 2) return bad('name', 'Please enter your name.');
+  if (!(raw[0] === '+' && !raw.startsWith('+91') ? /^\d{8,15}$/ : /^(91|0)?[6-9]\d{9}$/).test(num)) return bad('mobile', 'Please enter a 10-digit mobile number, or start with + and your country code.');
+  if (mail && !/^\S+@\S+\.\S+$/.test(mail)) return bad('email', 'Please check your email address.');
+  const send = $('send'); send.disabled = true; send.textContent = 'Sending…';
+  try {
+    if (LEADS_URL) {
+      const d = new FormData(form); d.set('enquiry', $('ask').textContent); d.set('source', from);
+      new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_|clid$/.test(k)) d.set(k, v); });
+      const r = await fetch(LEADS_URL, {method: 'POST', body: d}); if (!r.ok) throw 0;
+      window.fbq?.('track', 'Lead', {content_name: from});
+    }
+    $('msg').textContent = LEADS_URL ? 'Thank you. Your enquiry is with our team, and they will be in touch shortly.' : 'This is a preview, so your details have not been sent anywhere.';
+    form.hidden = true; $('done').hidden = false; form.reset(); $('done').focus();
+  } catch { $('err').textContent = 'That didn’t go through. Please check your connection and try again.'; }
+  send.disabled = false; send.textContent = 'Send enquiry';
+};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

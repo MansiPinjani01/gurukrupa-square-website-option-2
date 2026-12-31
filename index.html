@@ -94,15 +94,17 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .fl{position:relative;height:min(66vw,400px);overflow:hidden;background:#120804}
 .fl img{width:100%;height:100%;object-fit:cover}
 .fl::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(24,11,5,.92))}
+.puzzle{container-type:size;position:absolute;z-index:1;inset:0 0 70px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#4a2c18,var(--brown) 70%)}
+.puzzle>svg{position:absolute;width:0;height:0}
+.pz{position:relative;width:min(94cqw,150cqh);aspect-ratio:1.8;background:linear-gradient(#f3e6d3aa,#f3e6d3aa) 33.333% 0/2px 100% no-repeat,linear-gradient(#f3e6d3aa,#f3e6d3aa) 66.667% 0/2px 100% no-repeat}
+.pz i{position:absolute;left:0;top:0;width:33.3333%;height:33.3333%;display:grid;grid-template-rows:1fr 6% 11%;justify-items:center;align-items:end;color:#fff3e0;transform:translate(calc(var(--cx,0)*100%),calc(var(--cy,0)*100%));transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.pz i::after{content:"";grid-row:3;align-self:start;width:72%;height:3px;background:var(--gold)}
+.pz svg{display:block;width:46%;height:auto;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.pz i:nth-child(4){color:var(--gold)}
 .fl h3{position:absolute;z-index:3;left:18px;right:18px;bottom:16px;font-size:clamp(25px,3.4vw,42px)}
 .fl u{will-change:transform;position:absolute;z-index:2;top:0;bottom:0;width:50.2%;background:url(img/door.webp) 0 0/200% 100%;transition:transform 1.25s cubic-bezier(.7,0,.15,1);transform:translateX(-102%)}
 .fl u+u{right:0;background-position:100% 0;transform:translateX(102%)}
 .js .fl:not(.on) u{transform:none}
-.fl .grid{position:absolute;z-index:1;right:14px;top:14px;width:min(30%,150px)}
-.fl.on .m1{animation:m1 6s ease-in-out 4}.fl.on .m2{animation:m2 6s ease-in-out 4}.fl.on .m3{animation:m3 6s ease-in-out 4}
-@keyframes m1{0%,8%,92%,100%{transform:none}22%,78%{transform:translateX(34px)}}
-@keyframes m2{0%,22%,78%,100%{transform:none}36%,64%{transform:translateY(-26px)}}
-@keyframes m3{0%,36%,64%,100%{transform:none}48%,52%{transform:translateX(-34px)}}
 @media(min-width:801px) and (max-width:1200px){.ban p{font-size:18px}}
 @media(min-width:861px){.build{grid-template-columns:4fr 8fr}.build .top{position:sticky;top:calc(var(--bar) + 60px);align-self:start}.tower{grid-template-columns:78px 1fr}.lift{height:104px;font-size:40px}.lift span{width:48px;height:54px}.fl h3{left:28px;bottom:24px}}
 
@@ -280,7 +282,7 @@ input[aria-invalid=true]{border:3px solid var(--brown)}
 <div class="fl" data-n="5"><picture><source media="(max-width:800px)" srcset="img/h5-800.webp"><img src="img/h5-1300.webp" width="1300" height="910" loading="lazy" alt=""></picture><u></u><u></u><h3>50+ office spaces</h3></div>
 <div class="fl" data-n="3"><picture><source media="(max-width:800px)" srcset="img/h3-800.webp"><img src="img/h3-1200.webp" width="1200" height="797" loading="lazy" alt=""></picture><u></u><u></u><h3>Boutique offices</h3></div>
 <div class="fl" data-n="G"><picture><source media="(max-width:800px)" srcset="img/hg-800.webp"><img src="img/hg-1300.webp" width="1300" height="910" loading="lazy" alt=""></picture><u></u><u></u><h3>Elegant driveway</h3></div>
-<div class="fl" data-n="P"><picture><source media="(max-width:800px)" srcset="img/hp-800.webp"><img src="img/hp-1000.webp" width="1000" height="700" loading="lazy" alt=""></picture><svg class="grid" viewBox="0 0 112 88" aria-hidden="true"><path d="M3 2v84M109 2v84M3 30h106M3 58h106M3 86h106" stroke="#f6e3b8" stroke-width="2" fill="none"/><g fill="#f6e3b8"><rect class="m1" x="8" y="8" width="28" height="18" rx="3"/><rect class="m2" x="8" y="36" width="28" height="18" rx="3"/><rect class="m3" x="76" y="36" width="28" height="18" rx="3" opacity=".6"/><rect x="42" y="36" width="28" height="18" rx="3" opacity=".6"/><rect x="8" y="64" width="28" height="18" rx="3" opacity=".6"/><rect x="42" y="64" width="28" height="18" rx="3" opacity=".6"/><rect x="76" y="64" width="28" height="18" rx="3" opacity=".6"/></g></svg><u></u><u></u><h3>Puzzle parking</h3></div>
+<div class="fl" data-n="P"><div class="puzzle" role="img" aria-label="Eight cars shuffling around nine parking bays"><svg aria-hidden="true"><symbol id="car" viewBox="6 6 48 34"><path d="M8 34V23c0-2 1-3 3-4l3-1 5-10c1-1 2-2 4-2h14c2 0 3 1 4 2l5 10 3 1c2 1 3 2 3 4v11M8 34h44M14 18h32M8 34v4h7v-4m30 0v4h7v-4M13 25h7m20 0h7M25 28h10"/></symbol></svg><div class="pz"><i><svg viewBox="0 0 48 34"><use href="#car"/></svg></i><i><svg viewBox="0 0 48 34"><use href="#car"/></svg></i><i><svg viewBox="0 0 48 34"><use href="#car"/></svg></i><i><svg viewBox="0 0 48 34"><use href="#car"/></svg></i><i><svg viewBox="0 0 48 34"><use href="#car"/></svg></i><i><svg viewBox="0 0 48 34"><use href="#car"/></svg></i><i><svg viewBox="0 0 48 34"><use href="#car"/></svg></i><i><svg viewBox="0 0 48 34"><use href="#car"/></svg></i></div></div><u></u><u></u><h3>Puzzle parking</h3></div>
 </div></div>
 </div></section>
 
@@ -553,5 +555,21 @@ form.onsubmit = async e => {
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* Puzzle parking: nine bays, eight cars, one free bay the cars shuffle through */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ring = [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [1, 2], [0, 2], [0, 1]];
+  const cars = [...document.querySelectorAll('.pz i')].map((el, i) => ({el, at: i}));
+  const park = c => { const [x, y] = c.at === 8 ? [1, 1] : ring[c.at]; c.el.style.setProperty('--cx', x); c.el.style.setProperty('--cy', y); };
+  cars[7].at = 8; cars.forEach(park);
+  let free = 7;
+  if (!calm) setInterval(() => {
+    if (document.hidden) return;
+    const c = cars.find(c => c.at === (free + 7) % 8);
+    [c.at, free] = [free, c.at]; park(c);
+  }, 1000);
+})();
+</script>
 </body>
 </html>
